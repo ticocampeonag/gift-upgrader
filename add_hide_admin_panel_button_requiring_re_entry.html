@@ -1,0 +1,3645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Апгрейдер by ticocampeon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-0: #060811;
+      --bg-1: #0c1021;
+      --card-bg: linear-gradient(170deg, rgba(20, 26, 48, 0.96), rgba(11, 15, 29, 0.98));
+      --card-border: rgba(139, 92, 246, 0.34);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --green: #22c55e;
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --pink: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.24), transparent 46%),
+        radial-gradient(circle at 85% 12%, rgba(34, 197, 94, 0.14), transparent 44%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+      background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%, 100% 100%;
+      overflow-x: hidden;
+    }
+
+    .app-wrap {
+      max-width: 580px;
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 12px 14px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background:
+        linear-gradient(90deg, rgba(16, 24, 48, 0.98), rgba(31, 20, 56, 0.98) 55%, rgba(14, 28, 46, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 18px;
+      padding: 10px 13px;
+      backdrop-filter: blur(14px);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(139, 92, 246, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        conic-gradient(from 0deg, #22c55e 0deg 120deg, #38bdf8 120deg 240deg, #a855f7 240deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35), inset 0 0 0 4px rgba(10, 15, 31, 0.92);
+      animation: logoRingSpin 4.5s linear infinite;
+    }
+
+    .brand-badge::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+    }
+
+    @keyframes logoRingSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .balance-chip {
+      background: rgba(6, 10, 20, 0.95);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #4ade80;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: inset 0 0 12px rgba(34, 197, 94, 0.12);
+    }
+
+    .profile-btn, .promo-top-btn, .sound-toggle-btn {
+      border-radius: 12px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .profile-btn {
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(56, 189, 248, 0.18));
+      color: #f8fafc;
+    }
+
+    .promo-top-btn {
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(14, 165, 233, 0.16);
+      color: #bae6fd;
+    }
+
+    .sound-toggle-btn {
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+    }
+
+    .promo-top-btn:active, .profile-btn:active, .sound-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Эффект частиц при залёте */
+    .particles-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 92;
+      overflow: hidden;
+    }
+
+    .burst-particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: burstFly 0.85s cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translate(0px, 0px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.2);
+      }
+    }
+
+    /* Режим «Баланс + подарок» */
+    .boost-box {
+      margin-top: 10px;
+      background: rgba(8, 13, 27, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 14px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .boost-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #bae6fd;
+    }
+
+    .boost-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .boost-slider {
+      flex: 1;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    .boost-amount {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Лента последних апгрейдов (Live Feed) */
+    .live-feed-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .live-feed-strip::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .live-feed-strip::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.35);
+      border-radius: 999px;
+    }
+
+    .feed-chip {
+      flex-shrink: 0;
+      border-radius: 11px;
+      padding: 6px 9px;
+      font-size: 10.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .feed-chip.win {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.42);
+      color: #bbf7d0;
+    }
+
+    .feed-chip.lose {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+    }
+
+    /* Вкладки */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(9, 13, 25, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 5px;
+    }
+
+    .main-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .main-tab-btn.active {
+      background: linear-gradient(135deg, #16a34a, #0ea5e9 60%, #9333ea);
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.35);
+    }
+
+    .tab-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tab-view.active {
+      display: flex;
+    }
+
+    .card-box {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(56, 189, 248, 0.06), transparent 32%, rgba(236, 72, 153, 0.06) 76%, transparent),
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.18), transparent 46%),
+        radial-gradient(circle at 88% 8%, rgba(236, 72, 153, 0.18), transparent 48%),
+        var(--card-bg);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 24px;
+      padding: 15px;
+      backdrop-filter: blur(16px);
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.68),
+        0 0 34px rgba(139, 92, 246, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(56, 189, 248, 0.12);
+    }
+
+    .card-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+      background-size: 18px 18px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-box > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .upgrader-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hud-stat-box {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.16), transparent 70%),
+        linear-gradient(180deg, rgba(22, 30, 56, 0.96), rgba(8, 12, 24, 0.98));
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 14px;
+      padding: 8px 6px 9px;
+      text-align: center;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .hud-stat-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    .hud-stat-val {
+      font-size: 13.5px;
+      font-weight: 900;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      color: #f8fafc;
+    }
+
+    .hud-stat-val.accent {
+      color: #c084fc;
+    }
+
+    .hud-stat-val.green {
+      color: #4ade80;
+    }
+
+    .upgrade-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .slot-box {
+      position: relative;
+      overflow: hidden;
+      min-height: 128px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(148, 163, 184, 0.3);
+      background:
+        radial-gradient(circle at 50% 22%, rgba(56, 189, 248, 0.12), transparent 68%),
+        linear-gradient(170deg, rgba(22, 29, 54, 0.96), rgba(9, 13, 27, 0.99));
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -10px 20px rgba(0, 0, 0, 0.5),
+        0 10px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    .slot-box::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slot-tier-tag {
+      font-size: 8.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      position: relative;
+      z-index: 2;
+      margin-top: 1px;
+    }
+
+    .slot-box.slot-tier-rare {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .slot-box.slot-tier-epic {
+      border-color: rgba(192, 132, 252, 0.62);
+      box-shadow: 0 0 20px rgba(192, 132, 252, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .slot-box.slot-tier-legendary {
+      border-color: rgba(251, 191, 36, 0.78);
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.34), inset 0 1px 0 rgba(254, 240, 138, 0.28);
+    }
+
+    .slot-box.slot-tier-ultra {
+      border-color: rgba(244, 114, 182, 0.85);
+      box-shadow: 0 0 26px rgba(236, 72, 153, 0.36), 0 0 18px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
+    .slot-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      position: relative;
+      z-index: 2;
+    }
+
+    .slot-icon {
+      font-size: 38px;
+      line-height: 1.1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slot-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #f8fafc;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .slot-price {
+      font-size: 12px;
+      font-weight: 900;
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-halo {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 0deg, rgba(74, 222, 128, 0.24), rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.24), rgba(74, 222, 128, 0.24));
+      filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .wheel-outer-ticks {
+      position: absolute;
+      inset: 1px;
+      border-radius: 50%;
+      border: 1px dashed rgba(226, 232, 240, 0.28);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .wheel-inner-ring {
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .chance-ring {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.9), 0 0 22px rgba(34, 197, 94, 0.22);
+    }
+
+    .chance-ring:active {
+      cursor: grabbing;
+    }
+
+    .chance-ring.suspense-pulse {
+      animation: suspenseRingPulse 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes suspenseRingPulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.04); }
+    }
+
+    .rarity-filter-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+      width: 100%;
+    }
+
+    .rarity-chip-btn {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(9, 13, 26, 0.92);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 6px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.15;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .rarity-chip-btn.active {
+      border-color: #22c55e;
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    @media (max-width: 420px) {
+      .upgrade-arena {
+        gap: 6px;
+      }
+
+      .wheel-wrap {
+        width: 104px;
+        height: 104px;
+      }
+
+      .rarity-filter-bar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .rarity-chip-btn {
+        font-size: 9px;
+        padding: 5px 3px;
+      }
+    }
+
+    .needle-pivot {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+      z-index: 3;
+    }
+
+    .needle-bar {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 25px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(74, 222, 128, 0.9);
+    }
+
+    .chance-center {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 22%, #1d2747, #070b17);
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      z-index: 2;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .chance-pct {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #4ade80;
+    }
+
+    .chance-sub {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mult-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 11px;
+    }
+
+    .mult-btn {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: linear-gradient(180deg, rgba(18, 25, 46, 0.95), rgba(9, 13, 25, 0.98));
+      color: #e2e8f0;
+      border-radius: 11px;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .mult-btn.active {
+      border-color: #4ade80;
+      background: rgba(34, 197, 94, 0.2);
+      color: #86efac;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.22);
+    }
+
+    .upgrade-cta {
+      width: 100%;
+      margin-top: 12px;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      background: linear-gradient(135deg, #16a34a 0%, #22c55e 45%, #0ea5e9 100%);
+      color: #04120b;
+      border-radius: 15px;
+      padding: 13px 14px;
+      font-size: 14.5px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.32);
+      transition: transform 0.1s ease, filter 0.2s ease;
+    }
+
+    .upgrade-cta:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .upgrade-cta:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.8);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 13.5px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+
+    .section-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .gift-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 15px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .gift-card:active {
+      transform: scale(0.97);
+    }
+
+    .gift-card.selected {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.5), 0 10px 22px rgba(34, 197, 94, 0.22);
+    }
+
+    .menu-luxury-card {
+      border-width: 1.5px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -10px 22px rgba(4, 9, 22, 0.55),
+        0 10px 24px rgba(0, 0, 0, 0.52);
+    }
+
+    .menu-luxury-card.menu-tier-rare {
+      border-color: rgba(56, 189, 248, 0.45);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(56, 189, 248, 0.26), transparent 65%),
+        linear-gradient(165deg, rgba(14, 78, 118, 0.88), rgba(8, 26, 48, 0.98)) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(186, 230, 253, 0.22),
+        0 10px 22px rgba(2, 132, 199, 0.24);
+    }
+
+    .menu-luxury-card.menu-tier-epic {
+      border-color: rgba(192, 132, 252, 0.52);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(192, 132, 252, 0.3), transparent 68%),
+        linear-gradient(165deg, rgba(88, 28, 135, 0.88), rgba(24, 11, 44, 0.98)) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(233, 213, 255, 0.24),
+        0 12px 26px rgba(147, 51, 234, 0.28);
+    }
+
+    .menu-luxury-card.menu-tier-legendary {
+      border-color: rgba(251, 191, 36, 0.72);
+      background:
+        radial-gradient(circle at 50% 8%, rgba(253, 224, 71, 0.34), rgba(245, 158, 11, 0.14) 48%, transparent 75%),
+        linear-gradient(165deg, rgba(146, 64, 14, 0.92), rgba(52, 24, 6, 0.96), rgba(14, 10, 24, 0.99)) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(254, 240, 138, 0.36),
+        0 12px 28px rgba(245, 158, 11, 0.34);
+    }
+
+    .menu-luxury-card.menu-tier-ultra {
+      border-color: rgba(244, 114, 182, 0.78);
+      background:
+        radial-gradient(circle at 50% 10%, rgba(244, 114, 182, 0.36), rgba(56, 189, 248, 0.18) 52%, transparent 78%),
+        linear-gradient(155deg, rgba(131, 24, 67, 0.9), rgba(49, 24, 108, 0.94), rgba(10, 12, 28, 0.99)) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        0 14px 32px rgba(236, 72, 153, 0.35),
+        0 0 22px rgba(56, 189, 248, 0.22);
+    }
+
+    .rarity-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      z-index: 2;
+    }
+
+    .card-inspect-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(7, 12, 26, 0.8);
+      color: #f8fafc;
+      font-size: 10.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .card-icon {
+      font-size: 28px;
+      line-height: 1.15;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-name {
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f1f5f9;
+      word-break: break-word;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-price {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-rarity {
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(6, 10, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-selected-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 8.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 5px;
+      border-radius: 6px;
+      background: rgba(34, 197, 94, 0.9);
+      color: #052e16;
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.45);
+    }
+
+    .card-sell-btn, .card-buy-btn {
+      width: 100%;
+      margin-top: 2px;
+      border-radius: 8px;
+      padding: 5px 6px;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-sell-btn {
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.14);
+      color: #fca5a5;
+    }
+
+    .card-buy-btn {
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      background: rgba(74, 222, 128, 0.16);
+      color: #86efac;
+    }
+
+    .card-buy-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .tg-gift-anim {
+      display: inline-block;
+      transform-origin: center 75%;
+      will-change: transform, filter;
+    }
+
+    .tg-anim-0 { animation: tgFloatBob 2.6s ease-in-out infinite; }
+    .tg-anim-1 { animation: tgHeartPulse 2.1s ease-in-out infinite; }
+    .tg-anim-2 { animation: tgTiltSway 2.8s ease-in-out infinite; }
+    .tg-anim-3 { animation: tgSparkleScale 2.4s ease-in-out infinite; }
+
+    @keyframes tgFloatBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes tgHeartPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.12) rotate(-3deg); }
+      65% { transform: scale(0.97) rotate(3deg); }
+    }
+
+    @keyframes tgTiltSway {
+      0%, 100% { transform: rotate(-5deg) translateY(0px); }
+      50% { transform: rotate(5deg) translateY(-2px); }
+    }
+
+    @keyframes tgSparkleScale {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.09) rotate(-4deg); }
+    }
+
+    .aura-rare { filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55)); }
+    .aura-epic { filter: drop-shadow(0 0 11px rgba(192, 132, 252, 0.72)); }
+    .aura-legendary { filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.85)); }
+    .aura-ultra { filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.9)) drop-shadow(0 0 26px rgba(56, 189, 248, 0.65)); }
+
+    .gift-card.ultra-card::after {
+      content: '';
+      position: absolute;
+      inset: -35%;
+      background: conic-gradient(from 0deg, transparent, rgba(244, 114, 182, 0.22), rgba(56, 189, 248, 0.24), rgba(251, 191, 36, 0.22), transparent);
+      animation: ultraAuraSpin 6s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cursed-crystal-card {
+      border-color: rgba(239, 68, 68, 0.78) !important;
+      box-shadow:
+        inset 0 1px 0 rgba(248, 113, 113, 0.28),
+        inset 0 -12px 26px rgba(0, 0, 0, 0.92),
+        0 14px 34px rgba(0, 0, 0, 0.88),
+        0 0 24px rgba(153, 27, 27, 0.45) !important;
+    }
+
+    .cursed-crystal-icon {
+      filter: brightness(0.32) contrast(1.65) drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)) drop-shadow(0 0 20px rgba(0, 0, 0, 0.95));
+    }
+
+    .seasonal-card::before {
+      content: '✦ ❄ ✧ ❅ ✦ ❄';
+      position: absolute;
+      inset: -28%;
+      font-size: 11px;
+      letter-spacing: 10px;
+      line-height: 22px;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+      z-index: 0;
+      animation: seasonalSparksDrift 4.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes seasonalSparksDrift {
+      0% { opacity: 0.45; transform: translateY(4px) scale(0.96); }
+      50% { opacity: 0.9; transform: translateY(-3px) scale(1.03); }
+      100% { opacity: 0.55; transform: translateY(-7px) scale(1.06); }
+    }
+
+    .seasonal-particle-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .seasonal-spark {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: seasonalSparkFloat var(--dur, 2.4s) ease-in-out infinite;
+    }
+
+    @keyframes seasonalSparkFloat {
+      0% { opacity: 0.15; transform: translate(0px, 6px) scale(0.6); }
+      50% { opacity: 0.95; transform: translate(var(--sx, 4px), -5px) scale(1.15); }
+      100% { opacity: 0.15; transform: translate(calc(var(--sx, 4px) * -0.5), -14px) scale(0.7); }
+    }
+
+    @keyframes ultraAuraSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: rgba(11, 18, 36, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 22px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .tg-profile-card {
+      background: linear-gradient(145deg, rgba(36, 129, 220, 0.24), rgba(13, 21, 38, 0.95));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 18px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .tg-profile-card.banner-cyber {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.34), transparent 55%),
+        linear-gradient(145deg, rgba(14, 116, 144, 0.38), rgba(19, 13, 46, 0.96));
+      border-color: rgba(56, 189, 248, 0.52);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.2);
+    }
+
+    .tg-profile-card.banner-vip {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.36), transparent 58%),
+        linear-gradient(145deg, rgba(120, 53, 15, 0.45), rgba(24, 16, 10, 0.97));
+      border-color: rgba(251, 191, 36, 0.58);
+      box-shadow: 0 10px 24px rgba(245, 158, 11, 0.2);
+    }
+
+    .tg-profile-card.banner-winter {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(125, 211, 252, 0.34), transparent 56%),
+        linear-gradient(145deg, rgba(30, 64, 175, 0.34), rgba(8, 22, 44, 0.97));
+      border-color: rgba(186, 230, 253, 0.48);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .tg-profile-card.banner-abyss {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.32), transparent 60%),
+        linear-gradient(155deg, rgba(24, 12, 38, 0.94), rgba(6, 7, 13, 0.99));
+      border-color: rgba(248, 113, 113, 0.48);
+      box-shadow: 0 10px 26px rgba(153, 27, 27, 0.25);
+    }
+
+    .banner-picker-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .banner-choice-btn {
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(7, 12, 26, 0.82);
+      color: #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .banner-choice-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.24);
+      color: #f0f9ff;
+    }
+
+    .tg-profile-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tg-profile-ava {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2aabee, #229ed9, #6366f1);
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tg-bio-input {
+      width: 100%;
+      background: rgba(7, 13, 26, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 11px;
+      padding: 7px 10px;
+      color: #e2e8f0;
+      font-size: 12px;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .stats-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: rgba(7, 12, 26, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-box-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .stat-box-val {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .pinned-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .pinned-slot {
+      position: relative;
+      min-height: 76px;
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.3);
+      background: rgba(7, 12, 26, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      gap: 3px;
+      text-align: center;
+    }
+
+    .pinned-slot.filled {
+      border-style: solid;
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    .pinned-unpin-btn {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(248, 113, 113, 0.85);
+      color: #090d16;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .pin-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .pin-pick-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(7, 12, 26, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 11px;
+      padding: 7px 9px;
+      font-size: 12px;
+    }
+
+    .small-btn {
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(56, 189, 248, 0.16);
+      color: #e0f2fe;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .promo-input {
+      flex: 1;
+      min-width: 0;
+      background: rgba(7, 12, 26, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 11px;
+      padding: 8px 10px;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .inspect-stage {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .inspect-hero {
+      font-size: 68px;
+      line-height: 1.1;
+    }
+
+    .inspect-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .inspect-act-btn {
+      width: 100%;
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .upgrade-win-banner {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(4, 9, 22, 0.84);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .upgrade-win-banner.open {
+      display: flex;
+    }
+
+    .fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 96;
+    }
+
+    .upgrade-win-card {
+      position: relative;
+      z-index: 97;
+      width: 100%;
+      max-width: 344px;
+      border-radius: 26px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.42), rgba(11, 18, 36, 0.98));
+      border: 1px solid rgba(196, 181, 253, 0.75);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 42px rgba(74, 222, 128, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: winCardPop 0.38s cubic-bezier(0.18, 0.95, 0.32, 1.15);
+    }
+
+    @keyframes winCardPop {
+      0% { opacity: 0; transform: scale(0.76) translateY(18px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .upgrade-win-icon {
+      font-size: 74px;
+      line-height: 1.1;
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 110;
+      background: rgba(11, 18, 36, 0.96);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #f8fafc;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast-msg" id="toastMsg"></div>
+  <div class="particles-layer" id="particlesLayer"></div>
+
+  <div class="app-wrap">
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div class="brand-name">Апгрейдер by ticocampeon</div>
+      </div>
+      <div class="header-actions">
+        <div class="balance-chip" id="balanceChip">$0.00</div>
+        <button type="button" class="sound-toggle-btn" id="soundToggleBtn" title="Звуки">🔊</button>
+        <button type="button" class="promo-top-btn" id="openPromoBtn">🎟️ Коды</button>
+        <button type="button" class="profile-btn" id="openProfileBtn">👤 Профиль</button>
+      </div>
+    </header>
+
+    <div class="main-tabs">
+      <button type="button" class="main-tab-btn active" id="tabUpgradeBtn">⚡ Апгрейд</button>
+      <button type="button" class="main-tab-btn" id="tabShopBtn">🛍️ Магазин (90)</button>
+    </div>
+
+    <section class="tab-view active" id="upgradeView">
+      <div class="card-box">
+        <div class="upgrader-hud">
+          <div class="hud-stat-box">
+            <div class="hud-stat-label">Множитель</div>
+            <div class="hud-stat-val accent" id="hudMultText">0.00x</div>
+          </div>
+          <div class="hud-stat-box">
+            <div class="hud-stat-label">Шанс залёта</div>
+            <div class="hud-stat-val green" id="hudChanceText">0.0%</div>
+          </div>
+          <div class="hud-stat-box">
+            <div class="hud-stat-label">Выигрыш</div>
+            <div class="hud-stat-val" id="hudPayoutText">$0.00</div>
+          </div>
+        </div>
+
+        <div class="upgrade-arena">
+          <div class="slot-box" id="sourceSlotBox">
+            <div class="slot-label">Ваш подарок</div>
+            <div class="slot-icon" id="sourceIcon">🎁</div>
+            <div class="slot-name" id="sourceName">Не выбран</div>
+            <div class="slot-price" id="sourcePrice">$0.00</div>
+            <div class="slot-tier-tag" id="sourceTierTag">Слот пула</div>
+          </div>
+
+          <div class="wheel-wrap">
+            <div class="wheel-halo"></div>
+            <div class="wheel-outer-ticks"></div>
+            <div class="wheel-inner-ring"></div>
+            <div class="chance-ring" id="chanceRing">
+              <div class="needle-pivot" id="needlePivot">
+                <div class="needle-bar"></div>
+              </div>
+              <div class="chance-center">
+                <div class="chance-pct" id="chancePctText">0.0%</div>
+                <div class="chance-sub" id="chanceSubText">Тяните зону</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slot-box" id="targetSlotBox">
+            <div class="slot-label">Цель</div>
+            <div class="slot-icon" id="targetIcon">💎</div>
+            <div class="slot-name" id="targetName">Не выбрана</div>
+            <div class="slot-price" id="targetPrice">$0.00</div>
+            <div class="slot-tier-tag" id="targetTierTag">Редкость цели</div>
+          </div>
+        </div>
+
+        <div class="mult-row" id="multRow">
+          <button type="button" class="mult-btn" data-mult="1.5">1.5x</button>
+          <button type="button" class="mult-btn" data-mult="2">2x</button>
+          <button type="button" class="mult-btn" data-mult="5">5x</button>
+          <button type="button" class="mult-btn" data-mult="10">10x</button>
+          <button type="button" class="mult-btn" data-mult="25">25x</button>
+        </div>
+
+        <div class="boost-box">
+          <div class="boost-head">
+            <span>➕ Режим «Баланс + подарок»</span>
+            <span id="boostCapHint">Доступно: $0.00</span>
+          </div>
+          <div class="boost-row">
+            <input type="range" class="boost-slider" id="boostSlider" min="0" max="100" step="1" value="0" aria-label="Докинуть баланс в апгрейд" />
+            <span class="boost-amount" id="boostAmountText">+$0.00</span>
+          </div>
+        </div>
+
+        <button type="button" class="upgrade-cta" id="spinUpgradeBtn" disabled>Выберите подарок и цель</button>
+      </div>
+
+      <div class="card-box">
+        <div class="section-head">
+          <div class="section-title">Лента последних апгрейдов</div>
+          <div class="section-hint" id="liveFeedCount">0 попыток</div>
+        </div>
+        <div class="live-feed-strip" id="liveFeedStrip">
+          <span style="font-size: 11px; color: var(--text-muted);">Пока нет попыток — запустите первый апгрейд</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-head">
+          <div class="section-title">Ваш инвентарь</div>
+          <div class="section-hint" id="invCountLabel">0 шт.</div>
+        </div>
+        <div class="gifts-grid" id="inventoryGrid"></div>
+        <div id="rescueBox" style="display: none; margin-top: 10px; padding: 11px; border-radius: 14px; border: 1px dashed rgba(251, 191, 36, 0.55); background: rgba(120, 53, 15, 0.22); text-align: center; gap: 8px; flex-direction: column;">
+          <div style="font-size: 12px; font-weight: 800; color: #fde68a;">
+            🎁 Подарки и баланс закончились — получите бесплатный стартовый подарок!
+          </div>
+          <button type="button" class="small-btn" style="align-self: center; border-color: rgba(251, 191, 36, 0.65); background: rgba(245, 158, 11, 0.24); color: #fef3c7;" id="claimRescueGiftBtn">
+            Получить бесплатный 🧸 Плюшевый Мишка
+          </button>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="section-head">
+          <div class="section-title">Выберите цель апгрейда</div>
+          <div class="section-hint" id="targetFilterCount">90 подарков</div>
+        </div>
+        <div class="rarity-filter-bar" id="targetRarityBar">
+          <button type="button" class="rarity-chip-btn active" data-rarity="all">Все</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="seasonal">🎄 Сезонные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="common">Обычные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="rare">Редкие</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="epic">Эпические</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="legendary">Легендарные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="ultra">Ультра</button>
+        </div>
+        <div class="gifts-grid" id="targetGrid"></div>
+      </div>
+    </section>
+
+    <section class="tab-view" id="shopView">
+      <div class="card-box">
+        <div class="section-head">
+          <div class="section-title">Коллекция Telegram Gifts</div>
+          <div class="section-hint" id="shopFilterCount">90 подарков</div>
+        </div>
+        <div class="rarity-filter-bar" id="shopRarityBar">
+          <button type="button" class="rarity-chip-btn active" data-rarity="all">Все</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="seasonal">🎄 Сезонные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="common">Обычные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="rare">Редкие</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="epic">Эпические</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="legendary">Легендарные</button>
+          <button type="button" class="rarity-chip-btn" data-rarity="ultra">Ультра</button>
+        </div>
+        <div class="gifts-grid" id="shopGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Модальное окно промокодов и админ-панели -->
+  <div class="modal-backdrop" id="promoBackdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-title">🎟️ Промокоды</div>
+        <button type="button" class="modal-close" id="closePromoBtn">×</button>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted); line-height: 1.45;">
+        Введите одноразовый промокод для пополнения баланса на раскрутку.
+      </div>
+      <form class="promo-row" id="promoForm">
+        <input type="text" class="promo-input" id="promoInput" placeholder="Введите промокод..." />
+        <button type="submit" class="small-btn">Применить</button>
+      </form>
+      <div id="promoAdminPanel" style="display: none; flex-direction: column; gap: 10px; border-top: 1px solid rgba(148, 163, 184, 0.22); padding-top: 10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="font-size: 12px; font-weight: 900; color: #c084fc;">🛠️ Админ-панель разблокирована</div>
+          <button type="button" class="small-btn" id="adminHidePanelBtn">Скрыть</button>
+        </div>
+        <div style="font-size: 11px; font-weight: 800; color: var(--text-muted);">Подкрутка апгрейда</div>
+        <div class="promo-row" id="adminRigRow">
+          <button type="button" class="small-btn active" style="flex:1;" data-rig="normal">Честно</button>
+          <button type="button" class="small-btn" style="flex:1;" data-rig="win">Всегда залетает</button>
+          <button type="button" class="small-btn" style="flex:1;" data-rig="lose">Всегда мимо</button>
+        </div>
+        <div class="promo-row">
+          <button type="button" class="small-btn" style="flex:1;" id="adminAddMoneyBtn">+$100 баланс</button>
+          <button type="button" class="small-btn" style="flex:1;" id="adminGiveUltraBtn">+Ультра подарок</button>
+        </div>
+        <div class="promo-row">
+          <select class="promo-input" id="adminGiftSelect"></select>
+          <button type="button" class="small-btn" id="adminGiveSelectedBtn">Выдать</button>
+        </div>
+        <button type="button" class="small-btn" style="width:100%;" id="adminResetPromosBtn">Сбросить использованные промокоды</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Профиль -->
+  <div class="modal-backdrop" id="profileBackdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-title">Telegram Профиль</div>
+        <button type="button" class="modal-close" id="closeProfileBtn">×</button>
+      </div>
+
+      <div class="tg-profile-card">
+        <div class="tg-profile-head">
+          <div class="tg-profile-ava">TG</div>
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-size: 15px; font-weight: 900;">Gift Collector</div>
+            <div style="font-size: 11.5px; color: #7dd3fc;">@gift_collector • в сети</div>
+          </div>
+        </div>
+        <input type="text" class="tg-bio-input" id="tgBioInput" maxlength="90" placeholder="О себе..." />
+      </div>
+
+      <div class="stats-row-3">
+        <div class="stat-box">
+          <div class="stat-box-label">Побед</div>
+          <div class="stat-box-val" id="profWins">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Поражений</div>
+          <div class="stat-box-val" id="profLosses">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Инвентарь</div>
+          <div class="stat-box-val" id="profInvValue">$0.00</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-bottom: 6px;">
+          <div class="section-title">Закреплённые подарки</div>
+          <div class="section-hint" id="pinnedCountLabel">0 / 4</div>
+        </div>
+        <div class="pinned-grid" id="pinnedShowcase"></div>
+      </div>
+
+      <div>
+        <div class="section-head" style="margin-bottom: 6px;">
+          <div class="section-title">Закрепить из инвентаря</div>
+          <div class="section-hint">До 4 штук</div>
+        </div>
+        <div class="pin-pick-list" id="pinPickList"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button type="button" class="small-btn" id="clearPinsBtn">Снять закрепление</button>
+        <button type="button" class="card-sell-btn" style="margin-top: 0; padding: 8px;" id="resetProgressBtn">Сбросить прогресс</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Оверлей успешного апгрейда -->
+  <div class="upgrade-win-banner" id="upgradeWinBanner" aria-hidden="true">
+    <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
+    <div class="upgrade-win-card" id="upgradeWinCard">
+      <div style="font-size: 11px; font-weight: 900; letter-spacing: 1px; color: #86efac;">АПГРЕЙД УСПЕШЕН!</div>
+      <div class="upgrade-win-icon tg-gift-anim tg-anim-1" id="upgradeWinIcon">💎</div>
+      <div style="font-size: 18px; font-weight: 900;" id="upgradeWinName">Подарок</div>
+      <div style="font-size: 14px; font-weight: 900; color: var(--green);" id="upgradeWinPrice">$0.00</div>
+      <button type="button" class="inspect-act-btn" id="upgradeWinClaimBtn">Забрать в инвентарь</button>
+    </div>
+  </div>
+
+  <!-- Крупный план подарка -->
+  <div class="modal-backdrop" id="inspectBackdrop" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-title" id="inspectTitle">Подарок</div>
+        <button type="button" class="modal-close" id="closeInspectBtn">×</button>
+      </div>
+      <div class="inspect-stage" id="inspectStage">
+        <div class="inspect-hero" id="inspectIcon">🎁</div>
+        <div style="font-size: 17px; font-weight: 900;" id="inspectName">Название</div>
+      </div>
+      <div class="inspect-meta">
+        <div class="stat-box">
+          <div class="stat-box-label">Редкость</div>
+          <div class="stat-box-val" id="inspectRarity">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Цена</div>
+          <div class="stat-box-val" id="inspectPrice">$0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Каталог</div>
+          <div class="stat-box-val" id="inspectRank">#1 / 84</div>
+        </div>
+      </div>
+      <div id="inspectDesc" style="font-size: 12px; color: var(--text-muted); line-height: 1.45;"></div>
+      <div id="inspectActions"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'tg_gifts_upgrader_ready_v1';
+      const ADMIN_SECRET_CODE = 'ADMIN777';
+      const PROMO_CODES = {
+        'GIFTSTART': 8.00,
+        'LUCKY2026': 15.00
+      };
+
+      const RARITY_COLORS = {
+        common: '#94a3b8',
+        rare: '#38bdf8',
+        epic: '#c084fc',
+        legendary: '#fbbf24',
+        ultra: '#f472b6',
+        seasonal: '#34d399'
+      };
+
+      const RARITY_NAMES = {
+        common: 'Обычный',
+        rare: 'Редкий',
+        epic: 'Эпический',
+        legendary: 'Легендарный',
+        ultra: 'Ультра-Редкий',
+        seasonal: 'Сезонный • Новый год',
+        halloween: 'Сезонный • Хэллоуин',
+        easter: 'Сезонный • Пасха'
+      };
+
+      const RAW_GIFTS = [
+        ['🧸', 'Плюшевый Мишка'], ['💖', 'Бархатное Сердце'], ['🎂', 'Клубничный Торт'],
+        ['🌹', 'Алая Роза'], ['🎈', 'Праздничный Шар'], ['🍭', 'Леденец'],
+        ['🍬', 'Сахарный Драже'], ['🧁', 'Кекс с Глазурью'], ['🍩', 'Пончик'],
+        ['🍫', 'Шоколад Люкс'], ['🐻', 'Карамельный Мишка'], ['💌', 'Любовное Письмо'],
+        ['🎀', 'Шёлковый Бант'], ['💐', 'Букет Пионов'], ['🥂', 'Бокалы'],
+        ['🍓', 'Ягода в Шоколаде'], ['🌙', 'Полумесяц Ночи'], ['⭐', 'Золотая Звезда'],
+        ['🔮', 'Магический Шар'], ['🎩', 'Цилиндр'], ['🎭', 'Театральные Маски'],
+        ['🪄', 'Волшебная Палочка'], ['🦊', 'Снежный Лис'], ['🦉', 'Сова Мудрости'],
+        ['🦋', 'Небесная Бабочка'], ['🌸', 'Цвет Сакуры'], ['🍀', 'Четырёхлистник'],
+        ['🕊️', 'Белый Голубь'], ['🎐', 'Колокольчик Ветра'], ['🫧', 'Хрустальный Пузырь'],
+        ['🪩', 'Диско-Шар'], ['🎧', 'Наушники'], ['💎', 'Чистый Бриллиант'],
+        ['👑', 'Корона Правителя'], ['🏆', 'Кубок Чемпиона'], ['🔥', 'Вечное Пламя'],
+        ['⚡', 'Грозовой Разряд'], ['🔱', 'Трезубец Глубин'], ['🛡️', 'Щит Хранителя'],
+        ['⚔️', 'Клинок Зари'], ['🐉', 'Небесный Дракон'], ['🦄', 'Звёздный Единорог'],
+        ['🦚', 'Райский Павлин'], ['🦢', 'Лебединая Верность'], ['🍸', 'Коллекционный Нектар'],
+        ['🍹', 'Коктейль Заката'], ['🍾', 'Золотой Резерв'], ['🥃', 'Выдержанный Эликсир'],
+        ['🎻', 'Симфония Ночи'], ['🎹', 'Рояль Луны'], ['🎸', 'Неоновая Гитара'],
+        ['🎺', 'Фанфары Славы'], ['🏺', 'Амфора Света'], ['🗿', 'Древний Идол'],
+        ['🗝️', 'Ключ от Тайны'], ['🧭', 'Компас Судьбы'], ['⏳', 'Пески Времени'],
+        ['🕯️', 'Свеча Оракула'], ['🧿', 'Талисман Глаз'], ['📿', 'Лунные Чётки'],
+        ['🪐', 'Кольца Сатурна'], ['☄️', 'Комета Странника'], ['🌌', 'Галактика'],
+        ['🌞', 'Солнечный Диск'], ['🌅', 'Сияние Рассвета'], ['🌈', 'Радужный Мост'],
+        ['❄️', 'Кристалл Зимы'], ['💠', 'Сапфировый Ромб'], ['🏅', 'Медаль Триумфа'],
+        ['👑', 'Имперская Корона'], ['🌌', 'Сверхновая Бездна'], ['👑', 'Трон Вечности'],
+        ['💠', 'Сердце Океана'], ['🏆', 'Кубок Бессмертных'], ['🐉', 'Император Драконов'],
+        ['💎', 'Звёздный Алмаз'], ['🔥', 'Солнце Олимпа'], ['👑', 'Властелин Времён'],
+        ['🌌', 'Космический Монарх'], ['❄️', 'Вечный Хранитель']
+      ];
+
+      const SEASONAL_NEW_YEAR_GIFTS = [
+        {
+          id: 'ny_gift_10',
+          index: 80,
+          icon: '🎄',
+          name: 'Новогодняя Ёлочка',
+          price: 10.00,
+          rarity: 'seasonal',
+          seasonal: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(74, 222, 128, 0.34), rgba(16, 185, 129, 0.14) 55%, transparent 80%), linear-gradient(160deg, rgba(6, 78, 59, 0.94), rgba(7, 29, 34, 0.98))',
+          animClass: 'tg-anim-0'
+        },
+        {
+          id: 'ny_gift_100',
+          index: 81,
+          icon: '❄️',
+          name: 'Хрустальная Снежинка',
+          price: 100.00,
+          rarity: 'seasonal',
+          seasonal: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(56, 189, 248, 0.36), rgba(168, 85, 247, 0.16) 55%, transparent 80%), linear-gradient(160deg, rgba(15, 23, 42, 0.94), rgba(30, 27, 75, 0.98))',
+          animClass: 'tg-anim-2'
+        },
+        {
+          id: 'ny_gift_100000',
+          index: 82,
+          icon: '☃️',
+          name: 'Кристальный снеговик',
+          price: 100000.00,
+          rarity: 'seasonal',
+          seasonal: true,
+          bg: 'radial-gradient(circle at 50% 10%, rgba(125, 211, 252, 0.45), rgba(192, 132, 252, 0.24) 48%, rgba(251, 191, 36, 0.16) 72%, transparent 88%), linear-gradient(150deg, rgba(14, 116, 144, 0.92), rgba(59, 7, 100, 0.94), rgba(7, 15, 34, 0.99))',
+          animClass: 'tg-anim-3'
+        }
+      ];
+
+      const CURSED_CRYSTAL_GIFT = {
+        id: 'cursed_crystal_9999999',
+        index: 86,
+        icon: '💎',
+        name: 'Проклятый кристал',
+        price: 9999999.00,
+        rarity: 'ultra',
+        seasonal: false,
+        cursed: true,
+        bg: 'radial-gradient(circle at 50% 14%, rgba(220, 38, 38, 0.34), rgba(88, 28, 135, 0.18) 52%, transparent 82%), linear-gradient(165deg, #09090d 0%, #030305 60%, #140509 100%)',
+        animClass: 'tg-anim-3'
+      };
+
+      const HALLOWEEN_SEASONAL_GIFTS = [
+        {
+          id: 'hw_gift_10_40',
+          index: 83,
+          icon: '🎃',
+          name: 'Тыква-Фонарь',
+          price: 10.40,
+          rarity: 'halloween',
+          seasonal: true,
+          halloween: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(251, 146, 60, 0.36), rgba(168, 85, 247, 0.16) 55%, transparent 80%), linear-gradient(160deg, rgba(124, 45, 18, 0.94), rgba(24, 14, 38, 0.98))',
+          animClass: 'tg-anim-2'
+        },
+        {
+          id: 'hw_gift_104',
+          index: 84,
+          icon: '👻',
+          name: 'Призрак Полночи',
+          price: 104.00,
+          rarity: 'halloween',
+          seasonal: true,
+          halloween: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(192, 132, 252, 0.38), rgba(249, 115, 22, 0.15) 55%, transparent 80%), linear-gradient(160deg, rgba(59, 7, 100, 0.94), rgba(15, 11, 28, 0.98))',
+          animClass: 'tg-anim-0'
+        },
+        {
+          id: 'hw_gift_100400',
+          index: 85,
+          icon: '🦇',
+          name: 'Кровавый Летучий Мышь',
+          price: 100400.00,
+          rarity: 'halloween',
+          seasonal: true,
+          halloween: true,
+          bg: 'radial-gradient(circle at 50% 10%, rgba(249, 115, 22, 0.42), rgba(168, 85, 247, 0.24) 48%, rgba(220, 38, 38, 0.18) 72%, transparent 88%), linear-gradient(150deg, rgba(127, 29, 29, 0.92), rgba(59, 7, 100, 0.94), rgba(12, 8, 22, 0.99))',
+          animClass: 'tg-anim-3'
+        }
+      ];
+
+      const EASTER_SEASONAL_GIFTS = [
+        {
+          id: 'ea_gift_12_50',
+          index: 87,
+          icon: '🥚',
+          name: 'Расписное Яичко',
+          price: 12.50,
+          rarity: 'easter',
+          seasonal: true,
+          easter: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(244, 114, 182, 0.34), rgba(74, 222, 128, 0.16) 55%, transparent 80%), linear-gradient(160deg, rgba(157, 23, 77, 0.9), rgba(20, 83, 45, 0.94), rgba(12, 20, 38, 0.98))',
+          animClass: 'tg-anim-0'
+        },
+        {
+          id: 'ea_gift_125',
+          index: 88,
+          icon: '🐰',
+          name: 'Весенний Кролик',
+          price: 125.00,
+          rarity: 'easter',
+          seasonal: true,
+          easter: true,
+          bg: 'radial-gradient(circle at 50% 14%, rgba(192, 132, 252, 0.36), rgba(253, 224, 71, 0.18) 55%, transparent 80%), linear-gradient(160deg, rgba(88, 28, 135, 0.92), rgba(133, 77, 14, 0.88), rgba(12, 16, 34, 0.98))',
+          animClass: 'tg-anim-2'
+        },
+        {
+          id: 'ea_gift_125000',
+          index: 89,
+          icon: '🐣',
+          name: 'Золотой Цыплёнок Пасхи',
+          price: 125000.00,
+          rarity: 'easter',
+          seasonal: true,
+          easter: true,
+          bg: 'radial-gradient(circle at 50% 10%, rgba(253, 224, 71, 0.44), rgba(244, 114, 182, 0.24) 48%, rgba(56, 189, 248, 0.18) 72%, transparent 88%), linear-gradient(150deg, rgba(146, 64, 14, 0.92), rgba(131, 24, 67, 0.9), rgba(10, 14, 30, 0.99))',
+          animClass: 'tg-anim-3'
+        }
+      ];
+
+      function buildCatalog() {
+        const base = RAW_GIFTS.map(function (pair, idx) {
+          let price = 1.2 + idx * 0.65;
+          let rarity = 'common';
+          let bg = 'linear-gradient(160deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.96))';
+
+          if (idx >= 72) {
+            price = Number((250 + (idx - 72) * 140).toFixed(2));
+            rarity = 'ultra';
+            bg = 'radial-gradient(circle at 50% 12%, rgba(244, 114, 182, 0.32), rgba(56, 189, 248, 0.18) 55%, transparent 82%), linear-gradient(155deg, rgba(131, 24, 67, 0.9), rgba(49, 24, 108, 0.95))';
+          } else if (idx >= 58) {
+            price = Number((45 + (idx - 58) * 14).toFixed(2));
+            rarity = 'legendary';
+            bg = 'radial-gradient(circle at 50% 12%, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.14) 55%, transparent 82%), linear-gradient(160deg, rgba(120, 53, 15, 0.9), rgba(28, 16, 10, 0.96))';
+          } else if (idx >= 36) {
+            price = Number((16 + (idx - 36) * 1.3).toFixed(2));
+            rarity = 'epic';
+            bg = 'radial-gradient(circle at 50% 12%, rgba(192, 132, 252, 0.24), transparent 65%), linear-gradient(160deg, rgba(76, 29, 149, 0.85), rgba(20, 11, 38, 0.96))';
+          } else if (idx >= 16) {
+            price = Number((6 + (idx - 16) * 0.5).toFixed(2));
+            rarity = 'rare';
+            bg = 'radial-gradient(circle at 50% 12%, rgba(56, 189, 248, 0.22), transparent 65%), linear-gradient(160deg, rgba(12, 74, 110, 0.85), rgba(8, 23, 42, 0.96))';
+          }
+
+          return {
+            id: 'gift_' + idx,
+            index: idx,
+            icon: pair[0],
+            name: pair[1],
+            price: price,
+            rarity: rarity,
+            seasonal: false,
+            bg: bg,
+            animClass: 'tg-anim-' + (idx % 4)
+          };
+        });
+
+        return base.concat(SEASONAL_NEW_YEAR_GIFTS, HALLOWEEN_SEASONAL_GIFTS, [CURSED_CRYSTAL_GIFT], EASTER_SEASONAL_GIFTS);
+      }
+
+      const CATALOG = buildCatalog();
+      const CATALOG_MAP = {};
+      CATALOG.forEach(function (g) { CATALOG_MAP[g.id] = g; });
+
+      function isSeasonalGift(item) {
+        return Boolean(item && (item.seasonal || item.rarity === 'seasonal' || item.rarity === 'halloween' || item.halloween || item.rarity === 'easter' || item.easter));
+      }
+
+      function isHalloweenGift(item) {
+        return Boolean(item && (item.halloween || item.rarity === 'halloween'));
+      }
+
+      function isEasterGift(item) {
+        return Boolean(item && (item.easter || item.rarity === 'easter'));
+      }
+
+      function isCursedGift(item) {
+        return Boolean(item && (item.cursed || item.id === 'cursed_crystal_9999999' || item.giftId === 'cursed_crystal_9999999'));
+      }
+
+      function renderSeasonalParticlesHtml(item) {
+        if (isCursedGift(item)) {
+          const darkSparks = ['#ef4444', '#7f1d1d', '#a855f7', '#18181b', '#f87171'];
+          let darkHtml = '<div class="seasonal-particle-layer">';
+          for (let i = 0; i < 9; i++) {
+            const leftPct = 9 + ((i * 13) % 82);
+            const topPct = 12 + ((i * 19) % 74);
+            const sizePx = 3 + (i % 3);
+            const durSec = (1.9 + (i % 4) * 0.42).toFixed(2) + 's';
+            const delaySec = ((i % 5) * 0.24).toFixed(2) + 's';
+            const sxPx = (i % 2 === 0 ? 1 : -1) * (4 + (i % 5)) + 'px';
+            const col = darkSparks[i % darkSparks.length];
+            darkHtml +=
+              '<span class="seasonal-spark" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + sizePx + 'px;height:' + sizePx + 'px;' +
+              'background:' + col + ';box-shadow:0 0 9px ' + col + ';--dur:' + durSec + ';--sx:' + sxPx + ';animation-delay:' + delaySec + ';"></span>';
+          }
+          darkHtml += '</div>';
+          return darkHtml;
+        }
+        if (item && item.rarity === 'ultra') {
+          const ultraSparks = ['#f472b6', '#38bdf8', '#fde047', '#c084fc', '#4ade80', '#ffffff'];
+          let ultraHtml = '<div class="seasonal-particle-layer">';
+          for (let i = 0; i < 10; i++) {
+            const leftPct = 8 + ((i * 11) % 84);
+            const topPct = 11 + ((i * 17) % 76);
+            const sizePx = 3 + (i % 3);
+            const durSec = (1.65 + (i % 4) * 0.36).toFixed(2) + 's';
+            const delaySec = ((i % 5) * 0.2).toFixed(2) + 's';
+            const sxPx = (i % 2 === 0 ? 1 : -1) * (5 + (i % 5)) + 'px';
+            const col = ultraSparks[i % ultraSparks.length];
+            ultraHtml +=
+              '<span class="seasonal-spark" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + sizePx + 'px;height:' + sizePx + 'px;' +
+              'background:' + col + ';box-shadow:0 0 10px ' + col + ';--dur:' + durSec + ';--sx:' + sxPx + ';animation-delay:' + delaySec + ';"></span>';
+          }
+          ultraHtml += '</div>';
+          return ultraHtml;
+        }
+        if (item && item.rarity === 'legendary') {
+          const goldSparks = ['#fde047', '#f59e0b', '#fef08a', '#fb923c', '#ffffff'];
+          let goldHtml = '<div class="seasonal-particle-layer">';
+          for (let i = 0; i < 8; i++) {
+            const leftPct = 10 + ((i * 13) % 80);
+            const topPct = 14 + ((i * 19) % 72);
+            const sizePx = 3 + (i % 3);
+            const durSec = (1.85 + (i % 4) * 0.4).toFixed(2) + 's';
+            const delaySec = ((i % 5) * 0.22).toFixed(2) + 's';
+            const sxPx = (i % 2 === 0 ? 1 : -1) * (4 + (i % 5)) + 'px';
+            const col = goldSparks[i % goldSparks.length];
+            goldHtml +=
+              '<span class="seasonal-spark" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + sizePx + 'px;height:' + sizePx + 'px;' +
+              'background:' + col + ';box-shadow:0 0 8px ' + col + ';--dur:' + durSec + ';--sx:' + sxPx + ';animation-delay:' + delaySec + ';"></span>';
+          }
+          goldHtml += '</div>';
+          return goldHtml;
+        }
+        if (!isSeasonalGift(item)) return '';
+        const sparkColors = isEasterGift(item)
+          ? (item.price >= 50000
+              ? ['#fde047', '#f472b6', '#86efac', '#7dd3fc', '#c084fc', '#ffffff']
+              : ['#f472b6', '#86efac', '#fde047', '#93c5fd'])
+          : isHalloweenGift(item)
+            ? (item.price >= 50000
+                ? ['#fb923c', '#c084fc', '#f87171', '#fde047', '#ffffff']
+                : ['#fb923c', '#c084fc', '#f97316', '#fde047'])
+            : (item.price >= 50000
+                ? ['#e0f2fe', '#f472b6', '#fde047', '#38bdf8', '#c084fc', '#ffffff']
+                : item.price >= 50
+                  ? ['#fca5a5', '#fde047', '#ffffff', '#6ee7b7']
+                  : ['#86efac', '#bae6fd', '#fde047', '#ffffff']);
+
+        let html = '<div class="seasonal-particle-layer">';
+        for (let i = 0; i < 8; i++) {
+          const leftPct = 10 + ((i * 13) % 80);
+          const topPct = 14 + ((i * 19) % 72);
+          const sizePx = 3 + (i % 3);
+          const durSec = (1.8 + (i % 4) * 0.45).toFixed(2) + 's';
+          const delaySec = ((i % 5) * 0.25).toFixed(2) + 's';
+          const sxPx = (i % 2 === 0 ? 1 : -1) * (4 + (i % 5)) + 'px';
+          const col = sparkColors[i % sparkColors.length];
+          html +=
+            '<span class="seasonal-spark" style="left:' + leftPct + '%;top:' + topPct + '%;width:' + sizePx + 'px;height:' + sizePx + 'px;' +
+            'background:' + col + ';box-shadow:0 0 8px ' + col + ';--dur:' + durSec + ';--sx:' + sxPx + ';animation-delay:' + delaySec + ';"></span>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function getAuraClass(rarity) {
+        if (rarity === 'seasonal' || rarity === 'halloween' || rarity === 'easter' || rarity === 'ultra') return 'aura-ultra';
+        if (rarity === 'legendary') return 'aura-legendary';
+        if (rarity === 'epic') return 'aura-epic';
+        if (rarity === 'rare') return 'aura-rare';
+        return '';
+      }
+
+      function getTierCardClass(rarity, item) {
+        if (isCursedGift(item)) return 'cursed-crystal-card';
+        if (rarity === 'seasonal' || rarity === 'halloween' || rarity === 'easter') return 'seasonal-card ultra-card';
+        if (rarity === 'ultra') return 'ultra-card';
+        if (rarity === 'legendary') return 'legendary-card';
+        return '';
+      }
+
+      function getMenuLuxuryClass(rarity) {
+        if (rarity === 'seasonal' || rarity === 'halloween' || rarity === 'easter' || rarity === 'ultra') return 'menu-luxury-card menu-tier-ultra';
+        if (rarity === 'legendary') return 'menu-luxury-card menu-tier-legendary';
+        if (rarity === 'epic') return 'menu-luxury-card menu-tier-epic';
+        if (rarity === 'rare') return 'menu-luxury-card menu-tier-rare';
+        return 'menu-luxury-card';
+      }
+
+      function getSlotTierClass(rarity) {
+        if (rarity === 'seasonal' || rarity === 'halloween' || rarity === 'easter' || rarity === 'ultra') return 'slot-tier-ultra';
+        if (rarity === 'legendary') return 'slot-tier-legendary';
+        if (rarity === 'epic') return 'slot-tier-epic';
+        if (rarity === 'rare') return 'slot-tier-rare';
+        return '';
+      }
+
+      function formatMoney(val) {
+        const n = Number(val);
+        const safeVal = Number.isFinite(n) ? n : 0;
+        return '$' + safeVal.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function createInitialState() {
+        const starter = [0, 1, 2, 3, 4].map(function (idx, i) {
+          const g = CATALOG[idx];
+          return {
+            uid: i + 1,
+            giftId: g.id,
+            index: g.index,
+            icon: g.icon,
+            name: g.name,
+            price: g.price,
+            rarity: g.rarity,
+            seasonal: Boolean(g.seasonal),
+            cursed: Boolean(g.cursed),
+            bg: g.bg,
+            animClass: g.animClass
+          };
+        });
+
+        return {
+          balance: 15.00,
+          nextUid: starter.length + 1,
+          bio: 'Собираю редкие Telegram подарки ✨',
+          inventory: starter,
+          pinnedUids: [],
+          usedPromos: [],
+          wins: 0,
+          losses: 0,
+          feed: []
+        };
+      }
+
+      function loadState() {
+        const def = createInitialState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tg_gifts_upgrader_clean_v1');
+          if (!raw) return def;
+          const p = JSON.parse(raw);
+          if (!p || typeof p !== 'object') return def;
+
+          const inv = Array.isArray(p.inventory) ? p.inventory.map(function (it, idx) {
+            const cat = CATALOG_MAP[it.giftId] || CATALOG[0];
+            return {
+              uid: Number(it.uid) || (idx + 1),
+              giftId: cat.id,
+              index: cat.index,
+              icon: cat.icon,
+              name: cat.name,
+              price: cat.price,
+              rarity: cat.rarity,
+            seasonal: Boolean(cat.seasonal),
+            halloween: Boolean(cat.halloween),
+            easter: Boolean(cat.easter),
+            cursed: Boolean(cat.cursed),
+            bg: cat.bg,
+            animClass: cat.animClass
+          };
+        }) : def.inventory;
+
+          const validUids = new Set(inv.map(function (x) { return Number(x.uid); }));
+          const pinned = Array.isArray(p.pinnedUids)
+            ? p.pinnedUids.map(Number).filter(function (u) { return validUids.has(u); }).slice(0, 4)
+            : [];
+
+          return {
+            balance: Math.max(0, Number(p.balance) || 0),
+            nextUid: Math.max(inv.length + 1, Number(p.nextUid) || (inv.length + 1)),
+            bio: typeof p.bio === 'string' ? p.bio.slice(0, 90) : def.bio,
+            inventory: inv,
+            pinnedUids: pinned,
+            usedPromos: Array.isArray(p.usedPromos) ? p.usedPromos : [],
+            wins: Math.max(0, Number(p.wins) || 0),
+            losses: Math.max(0, Number(p.losses) || 0),
+            feed: Array.isArray(p.feed) ? p.feed.slice(0, 12) : []
+          };
+        } catch (err) {
+          return def;
+        }
+      }
+
+      let state = loadState();
+      let selectedSourceUids = state.inventory[0] ? [Number(state.inventory[0].uid)] : [];
+      let selectedTargetId = CATALOG[6] ? CATALOG[6].id : null;
+      let zoneOffsetDeg = 0;
+      let needleAngle = 0;
+      let isSpinning = false;
+      let isDraggingZone = false;
+      let pendingWinTarget = null;
+      let adminUnlocked = false;
+      let rigMode = 'normal';
+      let targetRarityFilter = 'all';
+      let shopRarityFilter = 'all';
+      let boostAddDollars = 0;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let toastTimer = null;
+      let fireworksRaf = null;
+      let fireworkBursts = [];
+      let profileStats = {
+        bestMult: 0,
+        bestGiftPrice: 0,
+        bestGiftName: '—',
+        bestGiftIcon: '🎁',
+        totalTurnover: 0,
+        bannerId: 'default'
+      };
+
+      const PROFILE_BANNERS = [
+        { id: 'default', label: '🌊 Небо', cls: '' },
+        { id: 'cyber', label: '⚡ Неон', cls: 'banner-cyber' },
+        { id: 'vip', label: '👑 VIP', cls: 'banner-vip' },
+        { id: 'winter', label: '❄️ Зима', cls: 'banner-winter' },
+        { id: 'abyss', label: '🩸 Бездна', cls: 'banner-abyss' }
+      ];
+
+      function loadExtraProfileStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY + '_extra');
+          if (!raw) return;
+          const p = JSON.parse(raw);
+          if (p && typeof p === 'object') {
+            profileStats.bestMult = Math.max(0, Number(p.bestMult) || 0);
+            profileStats.bestGiftPrice = Math.max(0, Number(p.bestGiftPrice) || 0);
+            profileStats.bestGiftName = typeof p.bestGiftName === 'string' && p.bestGiftName ? p.bestGiftName : '—';
+            profileStats.bestGiftIcon = typeof p.bestGiftIcon === 'string' && p.bestGiftIcon ? p.bestGiftIcon : '🎁';
+            profileStats.totalTurnover = Math.max(0, Number(p.totalTurnover) || 0);
+            const validBanner = PROFILE_BANNERS.some(function (b) { return b.id === p.bannerId; });
+            profileStats.bannerId = validBanner ? p.bannerId : 'default';
+          }
+        } catch (err) {}
+      }
+
+      function saveExtraProfileStats() {
+        try {
+          localStorage.setItem(STORAGE_KEY + '_extra', JSON.stringify(profileStats));
+        } catch (err) {}
+      }
+
+      loadExtraProfileStats();
+
+      function getAudioContext() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) {
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTone(freq, durationSec, type, gainPeak, slideToFreq) {
+        if (!soundEnabled) return;
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideToFreq) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(40, slideToFreq), now + (durationSec || 0.12));
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak || 0.06, now + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (durationSec || 0.12));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + (durationSec || 0.12) + 0.025);
+        } catch (err) {}
+      }
+
+      function playClickSound() {
+        playTone(680, 0.055, 'triangle', 0.045, 860);
+      }
+
+      function playSuspenseHeartbeat(nearZone) {
+        if (!soundEnabled) return;
+        const base = nearZone ? 148 : 108;
+        playTone(base, 0.09, 'sine', nearZone ? 0.085 : 0.055, base * 0.65);
+      }
+
+      function playWinChime() {
+        playTone(523.25, 0.16, 'triangle', 0.09);
+        setTimeout(function () { playTone(659.25, 0.16, 'triangle', 0.09); }, 80);
+        setTimeout(function () { playTone(783.99, 0.18, 'triangle', 0.095); }, 160);
+        setTimeout(function () { playTone(1046.5, 0.34, 'sine', 0.1); }, 240);
+      }
+
+      function playLoseTone() {
+        playTone(250, 0.18, 'sawtooth', 0.055, 175);
+        setTimeout(function () { playTone(170, 0.28, 'triangle', 0.06, 110); }, 110);
+      }
+
+      function playFireworkBurstSound() {
+        if (!soundEnabled) return;
+        playTone(320 + Math.random() * 140, 0.14, 'sine', 0.035, 920 + Math.random() * 340);
+        setTimeout(function () {
+          if (!soundEnabled) return;
+          playTone(175 + Math.random() * 75, 0.18, 'triangle', 0.065, 58);
+          playTone(540 + Math.random() * 260, 0.11, 'sine', 0.03, 240);
+        }, 125);
+      }
+
+      function launchFireworkBurst(cx, cy) {
+        playFireworkBurstSound();
+        const palette = ['#4ade80', '#38bdf8', '#f472b6', '#fbbf24', '#c084fc', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const count = 34;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 1.8 + Math.random() * 4.4;
+          fireworkBursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.015 + Math.random() * 0.014,
+            size: 2.2 + Math.random() * 2.8,
+            color: i % 5 === 0 ? '#ffffff' : color
+          });
+        }
+      }
+
+      function startFireworksLoop() {
+        stopFireworksLoop();
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        if (!fwCanvas) return;
+        const ctx = fwCanvas.getContext('2d');
+        if (!ctx) return;
+
+        function resizeFw() {
+          fwCanvas.width = Math.max(1, window.innerWidth);
+          fwCanvas.height = Math.max(1, window.innerHeight);
+        }
+        resizeFw();
+
+        fireworkBursts = [];
+        launchFireworkBurst(fwCanvas.width * 0.5, fwCanvas.height * 0.36);
+        setTimeout(function () {
+          if (document.getElementById('upgradeWinBanner').classList.contains('open')) {
+            launchFireworkBurst(fwCanvas.width * 0.28, fwCanvas.height * 0.32);
+          }
+        }, 260);
+        setTimeout(function () {
+          if (document.getElementById('upgradeWinBanner').classList.contains('open')) {
+            launchFireworkBurst(fwCanvas.width * 0.72, fwCanvas.height * 0.34);
+          }
+        }, 520);
+
+        let frameCounter = 0;
+        function renderFw() {
+          ctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+          frameCounter += 1;
+          if (frameCounter % 38 === 0 && fireworkBursts.length < 240) {
+            const rx = fwCanvas.width * (0.2 + Math.random() * 0.6);
+            const ry = fwCanvas.height * (0.2 + Math.random() * 0.35);
+            launchFireworkBurst(rx, ry);
+          }
+
+          for (let i = fireworkBursts.length - 1; i >= 0; i--) {
+            const pt = fireworkBursts[i];
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.vy += 0.065;
+            pt.vx *= 0.985;
+            pt.alpha -= pt.decay;
+
+            if (pt.alpha <= 0) {
+              fireworkBursts.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, pt.alpha);
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+            ctx.fillStyle = pt.color;
+            ctx.shadowColor = pt.color;
+            ctx.shadowBlur = 10;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          fireworksRaf = requestAnimationFrame(renderFw);
+        }
+
+        fireworksRaf = requestAnimationFrame(renderFw);
+      }
+
+      function stopFireworksLoop() {
+        if (fireworksRaf) {
+          cancelAnimationFrame(fireworksRaf);
+          fireworksRaf = null;
+        }
+        fireworkBursts = [];
+        const fwCanvas = document.getElementById('fireworksCanvas');
+        if (fwCanvas) {
+          const ctx = fwCanvas.getContext('2d');
+          if (ctx) ctx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+        }
+      }
+
+      function spawnWinParticles() {
+        const layer = document.getElementById('particlesLayer');
+        const ring = document.getElementById('chanceRing');
+        if (!layer || !ring) return;
+        const rect = ring.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const colors = ['#4ade80', '#38bdf8', '#f472b6', '#fbbf24', '#c084fc'];
+
+        for (let i = 0; i < 26; i++) {
+          const p = document.createElement('div');
+          p.className = 'burst-particle';
+          const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.25;
+          const dist = 65 + Math.random() * 115;
+          const size = 5 + Math.random() * 6;
+          p.style.left = cx + 'px';
+          p.style.top = cy + 'px';
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.background = colors[i % colors.length];
+          p.style.boxShadow = '0 0 10px ' + colors[i % colors.length];
+          p.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          p.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+          layer.appendChild(p);
+          p.addEventListener('animationend', function () {
+            p.remove();
+          }, { once: true });
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      function showToast(text) {
+        const el = document.getElementById('toastMsg');
+        el.textContent = text;
+        el.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function getSelectedSources() {
+        const uidSet = new Set(selectedSourceUids.map(Number));
+        const list = state.inventory.filter(function (x) { return uidSet.has(Number(x.uid)); });
+        if (list.length === 0 && state.inventory[0]) {
+          selectedSourceUids = [Number(state.inventory[0].uid)];
+          return [state.inventory[0]];
+        }
+        return list;
+      }
+
+      function getSelectedSourcesSum(sources) {
+        return sources.reduce(function (acc, item) {
+          return acc + (Number(item && item.price) || 0);
+        }, 0);
+      }
+
+      function getSelectedTarget() {
+        return CATALOG_MAP[selectedTargetId] || null;
+      }
+
+      function computeMath(src, tgt) {
+        const sources = Array.isArray(src) ? src : (src ? [src] : []);
+        const basePrice = Number(getSelectedSourcesSum(sources).toFixed(2));
+        if (sources.length === 0 || !tgt || basePrice <= 0 || tgt.price <= basePrice) {
+          return { chance: 0, mult: 0, effectiveInput: 0, boostUsed: 0, basePrice: basePrice };
+        }
+        const maxNeededBoost = Math.max(0, Number((tgt.price * 0.92 - basePrice).toFixed(2)));
+        const maxAllowedBoost = Math.min(state.balance, maxNeededBoost);
+        const boostUsed = Math.max(0, Math.min(boostAddDollars, maxAllowedBoost));
+        const effectiveInput = basePrice + boostUsed;
+        if (tgt.price <= effectiveInput) {
+          return { chance: 82, mult: Number((tgt.price / effectiveInput).toFixed(2)), effectiveInput: effectiveInput, boostUsed: boostUsed, basePrice: basePrice };
+        }
+        const raw = (effectiveInput / tgt.price) * 0.92 * 100;
+        const chance = Math.max(0.01, Math.min(82, Number(raw.toFixed(2))));
+        const mult = Number((tgt.price / effectiveInput).toFixed(2));
+        return { chance: chance, mult: mult, effectiveInput: effectiveInput, boostUsed: boostUsed, basePrice: basePrice };
+      }
+
+      function formatChanceLabel(chanceVal) {
+        if (chanceVal <= 0) return '0.001';
+        if (chanceVal < 0.1) return chanceVal.toFixed(3);
+        if (chanceVal < 1) return chanceVal.toFixed(2);
+        return chanceVal.toFixed(1);
+      }
+
+      function normalizeDeg(deg) {
+        const n = Number(deg);
+        if (!Number.isFinite(n)) return 0;
+        return ((n % 360) + 360) % 360;
+      }
+
+      function isAngleInWinZone(angleDeg, spanDeg) {
+        const a = normalizeDeg(angleDeg);
+        const start = normalizeDeg(zoneOffsetDeg);
+        const end = start + spanDeg;
+        if (end <= 360) {
+          return a >= start && a <= end;
+        }
+        return a >= start || a <= (end - 360);
+      }
+
+      function pickLandingAngle(wantWin, spanDeg) {
+        const start = normalizeDeg(zoneOffsetDeg);
+        const visualSpan = Math.min(359, Math.max(8, spanDeg));
+        if (wantWin) {
+          const pad = Math.min(visualSpan * 0.25, 4);
+          const usableSpan = Math.max(1, visualSpan - pad * 2);
+          return normalizeDeg(start + pad + Math.random() * usableSpan);
+        }
+        const loseSpan = Math.max(1, 360 - visualSpan);
+        const pad = Math.min(loseSpan * 0.15, 3);
+        const usableLose = Math.max(0.5, loseSpan - pad * 2);
+        return normalizeDeg(start + visualSpan + pad + Math.random() * usableLose);
+      }
+
+      function paintChanceRing(chanceVal) {
+        const ring = document.getElementById('chanceRing');
+        if (!ring) return;
+        const safeChance = Math.max(0, Number(chanceVal) || 0);
+        const spanDeg = safeChance > 0 ? Math.min(359, Math.max(8, (safeChance / 100) * 360)) : 0;
+        if (spanDeg > 0) {
+          const s = normalizeDeg(zoneOffsetDeg);
+          const e = s + spanDeg;
+          const wrapEnd = normalizeDeg(e);
+          const greenZoneCss = e <= 360
+            ? 'rgba(15, 23, 42, 0.92) 0deg ' + s.toFixed(2) + 'deg, #22c55e ' + s.toFixed(2) + 'deg ' + e.toFixed(2) + 'deg, rgba(15, 23, 42, 0.92) ' + e.toFixed(2) + 'deg 360deg'
+            : '#22c55e 0deg ' + wrapEnd.toFixed(2) + 'deg, rgba(15, 23, 42, 0.92) ' + wrapEnd.toFixed(2) + 'deg ' + s.toFixed(2) + 'deg, #22c55e ' + s.toFixed(2) + 'deg 360deg';
+          ring.style.background =
+            'conic-gradient(from 0deg, ' + greenZoneCss + '), ' +
+            'repeating-conic-gradient(from 0deg, rgba(16, 185, 129, 0.22) 0deg 8deg, rgba(16, 185, 129, 0.04) 8deg 16deg)';
+        } else {
+          ring.style.background = 'rgba(15, 23, 42, 0.92)';
+        }
+      }
+
+      function itemAnimClass(g) {
+        return g && g.animClass ? g.animClass : 'tg-anim-0';
+      }
+
+      function renderAll() {
+        const sources = getSelectedSources();
+        const src = sources[0] || null;
+        const totalSourcePrice = getSelectedSourcesSum(sources);
+        const tgt = getSelectedTarget();
+        const math = computeMath(sources, tgt);
+
+        const maxBoost = (sources.length > 0 && tgt && tgt.price > totalSourcePrice)
+          ? Math.min(state.balance, Math.max(0, Number((tgt.price * 0.92 - totalSourcePrice).toFixed(2))))
+          : 0;
+        const boostSlider = document.getElementById('boostSlider');
+        if (boostSlider) {
+          boostSlider.max = String(Math.max(1, Math.ceil(maxBoost)));
+          boostSlider.disabled = maxBoost <= 0 || isSpinning;
+          boostSlider.value = String(Math.min(Number(boostSlider.max), Math.round(math.boostUsed)));
+        }
+        document.getElementById('boostCapHint').textContent = 'Доступно: ' + formatMoney(maxBoost);
+        document.getElementById('boostAmountText').textContent = '+' + formatMoney(math.boostUsed);
+
+        document.getElementById('balanceChip').textContent = formatMoney(state.balance);
+        document.getElementById('invCountLabel').textContent =
+          state.inventory.length + ' шт. • Выбрано: ' + sources.length;
+
+        const srcSlotBox = document.getElementById('sourceSlotBox');
+        const srcIcon = document.getElementById('sourceIcon');
+        const srcTierTag = document.getElementById('sourceTierTag');
+        if (sources.length === 1 && src) {
+          if (srcSlotBox) {
+            srcSlotBox.className = 'slot-box ' + getSlotTierClass(src.rarity) + (isSeasonalGift(src) ? ' seasonal-card' : '') + (isCursedGift(src) ? ' cursed-crystal-card' : '');
+            srcSlotBox.style.background = src.bg;
+          }
+          if (srcTierTag) {
+            srcTierTag.textContent = RARITY_NAMES[src.rarity] || 'Подарок';
+            srcTierTag.style.borderColor = RARITY_COLORS[src.rarity] || 'rgba(255,255,255,0.16)';
+            srcTierTag.style.color = RARITY_COLORS[src.rarity] || '#e2e8f0';
+          }
+          srcIcon.textContent = src.icon;
+          srcIcon.className = 'slot-icon tg-gift-anim ' + src.animClass + ' ' + getAuraClass(src.rarity) + (isCursedGift(src) ? ' cursed-crystal-icon' : '');
+          srcIcon.style.fontSize = '';
+          document.getElementById('sourceName').textContent = src.name;
+          document.getElementById('sourcePrice').textContent = formatMoney(src.price);
+        } else if (sources.length > 1) {
+          const topTier = sources.reduce(function (best, cur) {
+            const rank = { common: 1, rare: 2, epic: 3, legendary: 4, seasonal: 5, halloween: 5, easter: 5, ultra: 6 };
+            return (rank[cur.rarity] || 0) > (rank[best.rarity] || 0) ? cur : best;
+          }, sources[0]);
+          if (srcSlotBox) {
+            srcSlotBox.className = 'slot-box ' + getSlotTierClass(topTier.rarity);
+            srcSlotBox.style.background =
+              'radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.16) 60%, transparent 85%), ' + topTier.bg;
+          }
+          if (srcTierTag) {
+            srcTierTag.textContent = 'Мульти-пул • ' + (RARITY_NAMES[topTier.rarity] || 'Микс');
+            srcTierTag.style.borderColor = RARITY_COLORS[topTier.rarity] || '#38bdf8';
+            srcTierTag.style.color = RARITY_COLORS[topTier.rarity] || '#bae6fd';
+          }
+          srcIcon.textContent = sources.slice(0, 3).map(function (s) { return s.icon; }).join('');
+          srcIcon.className = 'slot-icon tg-gift-anim tg-anim-3 ' + getAuraClass(topTier.rarity);
+          srcIcon.style.fontSize = sources.length >= 3 ? '24px' : '29px';
+          document.getElementById('sourceName').textContent = 'Пул (' + sources.length + ' шт.)';
+          document.getElementById('sourcePrice').textContent = formatMoney(totalSourcePrice);
+        } else {
+          if (srcSlotBox) {
+            srcSlotBox.className = 'slot-box';
+            srcSlotBox.style.background = '';
+          }
+          if (srcTierTag) {
+            srcTierTag.textContent = 'Слот пула';
+            srcTierTag.style.borderColor = 'rgba(255,255,255,0.14)';
+            srcTierTag.style.color = '#e2e8f0';
+          }
+          srcIcon.textContent = '🎁';
+          srcIcon.className = 'slot-icon';
+          srcIcon.style.fontSize = '';
+          document.getElementById('sourceName').textContent = 'Не выбран';
+          document.getElementById('sourcePrice').textContent = '$0.00';
+        }
+
+        const tgtSlotBox = document.getElementById('targetSlotBox');
+        const tgtIcon = document.getElementById('targetIcon');
+        const tgtTierTag = document.getElementById('targetTierTag');
+        if (tgt) {
+          if (tgtSlotBox) {
+            tgtSlotBox.className = 'slot-box ' + getSlotTierClass(tgt.rarity) + (isSeasonalGift(tgt) ? ' seasonal-card' : '') + (isCursedGift(tgt) ? ' cursed-crystal-card' : '');
+            tgtSlotBox.style.background = tgt.bg;
+          }
+          if (tgtTierTag) {
+            tgtTierTag.textContent = RARITY_NAMES[tgt.rarity] || 'Цель';
+            tgtTierTag.style.borderColor = RARITY_COLORS[tgt.rarity] || 'rgba(255,255,255,0.16)';
+            tgtTierTag.style.color = RARITY_COLORS[tgt.rarity] || '#e2e8f0';
+          }
+          tgtIcon.textContent = tgt.icon;
+          tgtIcon.className = 'slot-icon tg-gift-anim ' + tgt.animClass + ' ' + getAuraClass(tgt.rarity) + (isCursedGift(tgt) ? ' cursed-crystal-icon' : '');
+          document.getElementById('targetName').textContent = tgt.name;
+          document.getElementById('targetPrice').textContent = formatMoney(tgt.price);
+        } else {
+          if (tgtSlotBox) {
+            tgtSlotBox.className = 'slot-box';
+            tgtSlotBox.style.background = '';
+          }
+          if (tgtTierTag) {
+            tgtTierTag.textContent = 'Редкость цели';
+            tgtTierTag.style.borderColor = 'rgba(255,255,255,0.14)';
+            tgtTierTag.style.color = '#e2e8f0';
+          }
+          tgtIcon.textContent = '💎';
+          tgtIcon.className = 'slot-icon';
+          document.getElementById('targetName').textContent = 'Не выбрана';
+          document.getElementById('targetPrice').textContent = '$0.00';
+        }
+
+        const formattedChance = formatChanceLabel(math.chance);
+        document.getElementById('chancePctText').textContent = formattedChance + '%';
+        document.getElementById('chanceSubText').textContent = math.chance > 0 ? 'Тяните зону' : 'Цель дороже';
+
+        document.getElementById('hudMultText').textContent = math.mult > 0 ? math.mult.toFixed(2) + 'x' : '0.00x';
+        document.getElementById('hudChanceText').textContent = formattedChance + '%';
+        document.getElementById('hudPayoutText').textContent = tgt && math.chance > 0 ? formatMoney(tgt.price) : '$0.00';
+
+        paintChanceRing(math.chance);
+
+        const spinBtn = document.getElementById('spinUpgradeBtn');
+        spinBtn.disabled = isSpinning || !src || !tgt || math.chance <= 0;
+        if (isSpinning) {
+          spinBtn.textContent = '👀 Напряжённый момент...';
+        } else if (math.chance > 0) {
+          const displayMult = math.mult >= 100 ? Math.round(math.mult) : (Math.round(math.mult * 10) / 10);
+          spinBtn.textContent = '⚡ Улучшить (' + displayMult + 'x)';
+        } else {
+          spinBtn.textContent = 'Выберите цель дороже подарка';
+        }
+        document.getElementById('chanceRing').classList.toggle('suspense-pulse', isSpinning);
+
+        const feedStrip = document.getElementById('liveFeedStrip');
+        const feedCount = document.getElementById('liveFeedCount');
+        if (feedStrip && feedCount) {
+          feedCount.textContent = state.feed.length + ' попыток';
+          if (state.feed.length === 0) {
+            feedStrip.innerHTML = '<span style="font-size: 11px; color: var(--text-muted);">Пока нет попыток — запустите первый апгрейд</span>';
+          } else {
+            feedStrip.innerHTML = state.feed.map(function (entry) {
+              const cls = entry.win ? 'win' : 'lose';
+              const tag = entry.win ? '✅ ' + entry.mult + 'x' : '❌ ' + entry.chance + '%';
+              return '<div class="feed-chip ' + cls + '">' + entry.icon + ' <span>' + entry.name + '</span> <span>' + tag + '</span></div>';
+            }).join('');
+          }
+        }
+
+        const invGrid = document.getElementById('inventoryGrid');
+        const rescueBox = document.getElementById('rescueBox');
+        const selectedUidSet = new Set(sources.map(function (s) { return Number(s.uid); }));
+        if (state.inventory.length === 0) {
+          invGrid.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--text-muted);text-align:center;padding:12px;">Инвентарь пуст</div>';
+          if (rescueBox) {
+            rescueBox.style.display = state.balance < 1.2 ? 'flex' : 'none';
+          }
+        } else {
+          if (rescueBox) rescueBox.style.display = 'none';
+          invGrid.innerHTML = state.inventory.map(function (item) {
+            const sel = selectedUidSet.has(Number(item.uid));
+            const rCol = RARITY_COLORS[item.rarity] || '#94a3b8';
+            const tierCls = getTierCardClass(item.rarity, item);
+            const menuCls = getMenuLuxuryClass(item.rarity);
+            return (
+              '<div class="gift-card ' + (sel ? 'selected ' : '') + tierCls + ' ' + menuCls + '" data-inv-uid="' + item.uid + '" style="background:' + item.bg + ';">' +
+                renderSeasonalParticlesHtml(item) +
+                '<div class="rarity-strip" style="background:' + rCol + ';"></div>' +
+                (sel ? '<span class="card-selected-badge">В пуле</span>' : '') +
+                '<button type="button" class="card-inspect-btn" data-inspect-inv="' + item.uid + '">🔍</button>' +
+                '<div class="card-icon tg-gift-anim ' + item.animClass + ' ' + getAuraClass(item.rarity) + (isCursedGift(item) ? ' cursed-crystal-icon' : '') + '">' + item.icon + '</div>' +
+                '<div class="card-name">' + item.name + '</div>' +
+                '<div class="card-price">' + formatMoney(item.price) + '</div>' +
+                '<div class="card-rarity" style="color:' + rCol + ';">' + (RARITY_NAMES[item.rarity] || '') + '</div>' +
+                '<button type="button" class="card-sell-btn" data-sell-uid="' + item.uid + '">Продать</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        const filteredTargets = CATALOG.filter(function (g) {
+          if (targetRarityFilter === 'all') return true;
+          if (targetRarityFilter === 'seasonal') return isSeasonalGift(g);
+          return g.rarity === targetRarityFilter;
+        });
+        document.getElementById('targetFilterCount').textContent = filteredTargets.length + ' подарков';
+        const targetGrid = document.getElementById('targetGrid');
+        targetGrid.innerHTML = filteredTargets.map(function (g) {
+          const sel = g.id === selectedTargetId;
+          const m = computeMath(sources, g);
+          const rCol = RARITY_COLORS[g.rarity] || '#94a3b8';
+          const tierCls = getTierCardClass(g.rarity, g);
+          const menuCls = getMenuLuxuryClass(g.rarity);
+          return (
+            '<div class="gift-card ' + (sel ? 'selected ' : '') + tierCls + ' ' + menuCls + '" data-target-id="' + g.id + '" style="background:' + g.bg + ';">' +
+              renderSeasonalParticlesHtml(g) +
+              '<div class="rarity-strip" style="background:' + rCol + ';"></div>' +
+              '<button type="button" class="card-inspect-btn" data-inspect-cat="' + g.id + '">🔍</button>' +
+              '<div class="card-icon tg-gift-anim ' + itemAnimClass(g) + ' ' + getAuraClass(g.rarity) + (isCursedGift(g) ? ' cursed-crystal-icon' : '') + '">' + g.icon + '</div>' +
+              '<div class="card-name">' + g.name + '</div>' +
+              '<div class="card-price">' + formatMoney(g.price) + '</div>' +
+              '<div class="card-rarity" style="color:' + rCol + ';">' + (m.mult > 0 ? m.mult.toFixed(1) + 'x • ' : '') + formatChanceLabel(m.chance) + '%</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        const filteredShop = CATALOG.filter(function (g) {
+          if (shopRarityFilter === 'all') return true;
+          if (shopRarityFilter === 'seasonal') return isSeasonalGift(g);
+          return g.rarity === shopRarityFilter;
+        });
+        document.getElementById('shopFilterCount').textContent = filteredShop.length + ' подарков';
+        const shopGrid = document.getElementById('shopGrid');
+        shopGrid.innerHTML = filteredShop.map(function (g) {
+          const canBuy = state.balance >= g.price;
+          const rCol = RARITY_COLORS[g.rarity] || '#94a3b8';
+          const tierCls = getTierCardClass(g.rarity, g);
+          return (
+            '<div class="gift-card ' + tierCls + '" style="background:' + g.bg + ';">' +
+              renderSeasonalParticlesHtml(g) +
+              '<div class="rarity-strip" style="background:' + rCol + ';"></div>' +
+              '<button type="button" class="card-inspect-btn" data-inspect-cat="' + g.id + '">🔍</button>' +
+              '<div class="card-icon tg-gift-anim ' + itemAnimClass(g) + ' ' + getAuraClass(g.rarity) + (isCursedGift(g) ? ' cursed-crystal-icon' : '') + '">' + g.icon + '</div>' +
+              '<div class="card-name">' + g.name + '</div>' +
+              '<div class="card-price">' + formatMoney(g.price) + '</div>' +
+              '<div class="card-rarity" style="color:' + rCol + ';">' + RARITY_NAMES[g.rarity] + '</div>' +
+              '<button type="button" class="card-buy-btn" data-buy-id="' + g.id + '" ' + (canBuy ? '' : 'disabled') + '>' +
+                (canBuy ? 'Купить' : 'Не хватает') +
+              '</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function openInspect(item) {
+        if (!item) return;
+        const rName = RARITY_NAMES[item.rarity] || 'Обычный';
+        const rCol = RARITY_COLORS[item.rarity] || '#94a3b8';
+        const rank = (typeof item.index === 'number' ? item.index : 0) + 1;
+
+        document.getElementById('inspectTitle').textContent = item.name;
+        document.getElementById('inspectStage').style.background = item.bg;
+        const iconEl = document.getElementById('inspectIcon');
+        iconEl.textContent = item.icon;
+        iconEl.className = 'inspect-hero tg-gift-anim ' + (item.animClass || 'tg-anim-0') + ' ' + getAuraClass(item.rarity) + (isCursedGift(item) ? ' cursed-crystal-icon' : '');
+        document.getElementById('inspectName').textContent = item.name;
+        document.getElementById('inspectRarity').textContent = rName;
+        document.getElementById('inspectRarity').style.color = rCol;
+        document.getElementById('inspectPrice').textContent = formatMoney(item.price);
+        document.getElementById('inspectRank').textContent = '#' + rank + ' / ' + CATALOG.length;
+        document.getElementById('inspectDesc').textContent =
+          (isSeasonalGift(item) ? '🎄 Сезонный новогодний подарок «' : 'Подарок «') +
+          item.name + '» (' + rName + '). Используйте в апгрейде или закрепите в профиле.';
+
+        const actionsEl = document.getElementById('inspectActions');
+        if (item.uid !== undefined) {
+          actionsEl.innerHTML = '<button type="button" class="inspect-act-btn" id="inspectPickSrcBtn">Добавить / выбрать для апгрейда</button>';
+          document.getElementById('inspectPickSrcBtn').onclick = function () {
+            const uidNum = Number(item.uid);
+            if (selectedSourceUids.indexOf(uidNum) === -1) {
+              selectedSourceUids.push(uidNum);
+            }
+            document.getElementById('inspectBackdrop').classList.remove('open');
+            renderAll();
+          };
+        } else {
+          actionsEl.innerHTML = '<button type="button" class="inspect-act-btn" id="inspectPickTgtBtn">Выбрать как цель</button>';
+          document.getElementById('inspectPickTgtBtn').onclick = function () {
+            selectedTargetId = item.id;
+            document.getElementById('inspectBackdrop').classList.remove('open');
+            renderAll();
+          };
+        }
+
+        document.getElementById('inspectBackdrop').classList.add('open');
+      }
+
+      function computeCollectorLevel(invSum, totalAttempts) {
+        const xp = invSum + totalAttempts * 3.5 + state.wins * 12;
+        const tiers = [
+          { name: '🥉 Новичок витрины', min: 0, next: 25 },
+          { name: '🥈 Охотник за редкостями', min: 25, next: 120 },
+          { name: '🥇 Мастер апгрейда', min: 120, next: 600 },
+          { name: '💎 Легенда коллекции', min: 600, next: 5000 },
+          { name: '👑 Император подарков', min: 5000, next: 50000 }
+        ];
+        let idx = 0;
+        for (let i = 0; i < tiers.length; i++) {
+          if (xp >= tiers[i].min) idx = i;
+        }
+        const cur = tiers[idx];
+        const span = Math.max(1, cur.next - cur.min);
+        const pct = Math.max(4, Math.min(100, Math.round(((xp - cur.min) / span) * 100)));
+        return {
+          title: cur.name,
+          pct: pct,
+          xpText: formatMoney(xp) + ' / ' + formatMoney(cur.next)
+        };
+      }
+
+      function applyProfileBanner() {
+        const card = document.querySelector('#profileBackdrop .tg-profile-card');
+        const chosen = PROFILE_BANNERS.find(function (b) { return b.id === profileStats.bannerId; }) || PROFILE_BANNERS[0];
+        if (card) {
+          card.classList.remove('banner-cyber', 'banner-vip', 'banner-winter', 'banner-abyss');
+          if (chosen.cls) {
+            card.classList.add(chosen.cls);
+          }
+        }
+        document.querySelectorAll('#profileBannerPicker .banner-choice-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-banner-id') === chosen.id);
+        });
+      }
+
+      function renderProfile() {
+        const bioInput = document.getElementById('tgBioInput');
+        if (bioInput) {
+          bioInput.value = state.bio || '';
+          bioInput.oninput = function () {
+            state.bio = String(bioInput.value || '').slice(0, 90);
+            saveState();
+          };
+        }
+
+        const invSum = state.inventory.reduce(function (acc, it) {
+          return acc + (Number(it.price) || 0);
+        }, 0);
+        const totalAttempts = state.wins + state.losses;
+        const winRate = totalAttempts > 0 ? Math.round((state.wins / totalAttempts) * 100) : 0;
+        const lvlInfo = computeCollectorLevel(invSum, totalAttempts);
+
+        const modalCard = document.querySelector('#profileBackdrop .modal-card');
+        if (modalCard && !document.getElementById('liveProfileExtras')) {
+          const topEl = modalCard.querySelector('.modal-top');
+          const bioEl = modalCard.querySelector('#tgBioInput') ? modalCard.querySelector('#tgBioInput').closest('.tg-profile-card') : null;
+          const extras = document.createElement('div');
+          extras.id = 'liveProfileExtras';
+          extras.style.display = 'flex';
+          extras.style.flexDirection = 'column';
+          extras.style.gap = '10px';
+          extras.innerHTML =
+            '<div>' +
+              '<div class="section-head" style="margin-bottom: 6px;"><div class="section-title">Баннер профиля</div><div class="section-hint">5 стилей</div></div>' +
+              '<div class="banner-picker-row" id="profileBannerPicker">' +
+                PROFILE_BANNERS.map(function (b) {
+                  return '<button type="button" class="banner-choice-btn" data-banner-id="' + b.id + '">' + b.label + '</button>';
+                }).join('') +
+              '</div>' +
+            '</div>' +
+            '<div style="background:rgba(15,23,42,0.85);border:1px solid rgba(125,211,252,0.24);border-radius:14px;padding:10px 12px;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">' +
+                '<span id="profRankTitle" style="font-size:12.5px;font-weight:900;color:#e0f2fe;"></span>' +
+                '<span id="profRankXp" style="font-size:10.5px;font-weight:800;color:#94a3b8;"></span>' +
+              '</div>' +
+              '<div style="width:100%;height:7px;border-radius:999px;background:rgba(6,11,24,0.9);overflow:hidden;">' +
+                '<div id="profRankBar" style="height:100%;width:10%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#a855f7,#4ade80);transition:width 0.25s ease;"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;">' +
+              '<div class="stat-box"><div class="stat-box-label">Винрейт</div><div class="stat-box-val" id="profWinRate" style="color:#4ade80;">0%</div></div>' +
+              '<div class="stat-box"><div class="stat-box-label">Топ икс</div><div class="stat-box-val" id="profBestMult" style="color:#c084fc;">0.0x</div></div>' +
+              '<div class="stat-box"><div class="stat-box-label">Оборот</div><div class="stat-box-val" id="profTurnover">$0.00</div></div>' +
+            '</div>' +
+            '<div style="background:rgba(8,14,28,0.8);border:1px solid rgba(251,191,36,0.28);border-radius:13px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+              '<div style="font-size:10.5px;color:#cbd5e1;font-weight:700;">Самый дорогой трофей:</div>' +
+              '<div id="profBestGiftBadge" style="font-size:11.5px;font-weight:900;color:#fde68a;">—</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<button type="button" class="small-btn" style="padding:8px;" id="profCopyTagBtn">📋 Скопировать @тег</button>' +
+              '<button type="button" class="small-btn" style="padding:8px;border-color:rgba(74,222,128,0.45);background:rgba(34,197,94,0.16);color:#bbf7d0;" id="profOpenShopBtn">🛍️ В магазин</button>' +
+            '</div>';
+
+          if (bioEl && bioEl.nextSibling) {
+            modalCard.insertBefore(extras, bioEl.nextSibling);
+          } else if (topEl && topEl.nextSibling) {
+            modalCard.insertBefore(extras, topEl.nextSibling);
+          } else {
+            modalCard.appendChild(extras);
+          }
+
+          document.getElementById('profileBannerPicker').addEventListener('click', function (ev) {
+            const btn = ev.target.closest('[data-banner-id]');
+            if (!btn) return;
+            const nextId = btn.getAttribute('data-banner-id') || 'default';
+            profileStats.bannerId = nextId;
+            saveExtraProfileStats();
+            applyProfileBanner();
+            playClickSound();
+            showToast('Баннер профиля обновлён');
+          });
+
+          document.getElementById('profCopyTagBtn').onclick = function () {
+            const tagText = '@gift_collector';
+            try {
+              const ta = document.createElement('textarea');
+              ta.value = tagText;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            } catch (err) {}
+            showToast('Скопировано: ' + tagText);
+          };
+
+          document.getElementById('profOpenShopBtn').onclick = function () {
+            document.getElementById('profileBackdrop').classList.remove('open');
+            setMainTab('shop');
+          };
+        }
+
+        applyProfileBanner();
+
+        const rankTitleEl = document.getElementById('profRankTitle');
+        const rankXpEl = document.getElementById('profRankXp');
+        const rankBarEl = document.getElementById('profRankBar');
+        if (rankTitleEl) rankTitleEl.textContent = lvlInfo.title;
+        if (rankXpEl) rankXpEl.textContent = lvlInfo.xpText;
+        if (rankBarEl) rankBarEl.style.width = lvlInfo.pct + '%';
+
+        const winRateEl = document.getElementById('profWinRate');
+        const bestMultEl = document.getElementById('profBestMult');
+        const turnoverEl = document.getElementById('profTurnover');
+        const bestGiftEl = document.getElementById('profBestGiftBadge');
+        if (winRateEl) winRateEl.textContent = winRate + '%';
+        if (bestMultEl) bestMultEl.textContent = (profileStats.bestMult > 0 ? profileStats.bestMult.toFixed(1) : '0.0') + 'x';
+        if (turnoverEl) turnoverEl.textContent = formatMoney(profileStats.totalTurnover);
+        if (bestGiftEl) {
+          bestGiftEl.textContent = profileStats.bestGiftPrice > 0
+            ? profileStats.bestGiftIcon + ' ' + profileStats.bestGiftName + ' (' + formatMoney(profileStats.bestGiftPrice) + ')'
+            : 'Пока нет трофеев';
+        }
+
+        document.getElementById('profWins').textContent = String(state.wins);
+        document.getElementById('profLosses').textContent = String(state.losses);
+        document.getElementById('profInvValue').textContent = formatMoney(invSum);
+        document.getElementById('pinnedCountLabel').textContent = state.pinnedUids.length + ' / 4';
+
+        let pinsHtml = '';
+        for (let i = 0; i < 4; i++) {
+          const uid = state.pinnedUids[i];
+          const it = uid ? state.inventory.find(function (x) { return Number(x.uid) === Number(uid); }) : null;
+          if (it) {
+            pinsHtml +=
+              '<div class="pinned-slot filled" style="background:' + it.bg + ';">' +
+                '<button type="button" class="pinned-unpin-btn" data-unpin="' + it.uid + '">×</button>' +
+                '<div class="tg-gift-anim ' + it.animClass + ' ' + getAuraClass(it.rarity) + '" style="font-size:22px;">' + it.icon + '</div>' +
+                '<div style="font-size:9px;font-weight:700;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.name + '</div>' +
+              '</div>';
+          } else {
+            pinsHtml += '<div class="pinned-slot"><span style="font-size:10px;color:var(--text-muted);">Слот ' + (i + 1) + '</span></div>';
+          }
+        }
+        document.getElementById('pinnedShowcase').innerHTML = pinsHtml;
+
+        const pickList = document.getElementById('pinPickList');
+        if (state.inventory.length === 0) {
+          pickList.innerHTML = '<div style="font-size:11.5px;color:var(--text-muted);">Нет подарков для закрепления</div>';
+        } else {
+          pickList.innerHTML = state.inventory.map(function (it) {
+            const pinned = state.pinnedUids.indexOf(Number(it.uid)) !== -1;
+            return (
+              '<div class="pin-pick-row">' +
+                '<span>' + it.icon + ' <strong>' + it.name + '</strong></span>' +
+                '<button type="button" class="small-btn" data-toggle-pin="' + it.uid + '">' + (pinned ? 'Закреплён' : 'Закрепить') + '</button>' +
+              '</div>'
+            );
+          }).join('');
+        }
+      }
+
+      function updateZoneFromPointer(clientX, clientY) {
+        const ring = document.getElementById('chanceRing');
+        const rect = ring.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const rad = Math.atan2(clientY - cy, clientX - cx);
+        const deg = (rad * 180) / Math.PI + 90;
+        zoneOffsetDeg = normalizeDeg(deg);
+        renderAll();
+      }
+
+      const ringEl = document.getElementById('chanceRing');
+      ringEl.addEventListener('pointerdown', function (e) {
+        if (isSpinning) return;
+        isDraggingZone = true;
+        ringEl.setPointerCapture(e.pointerId);
+        updateZoneFromPointer(e.clientX, e.clientY);
+      });
+      ringEl.addEventListener('pointermove', function (e) {
+        if (!isDraggingZone || isSpinning) return;
+        updateZoneFromPointer(e.clientX, e.clientY);
+      });
+      ringEl.addEventListener('pointerup', function () { isDraggingZone = false; });
+      ringEl.addEventListener('pointercancel', function () { isDraggingZone = false; });
+
+      const boostSliderEl = document.getElementById('boostSlider');
+      if (boostSliderEl) {
+        boostSliderEl.addEventListener('input', function () {
+          boostAddDollars = Math.max(0, Number(boostSliderEl.value) || 0);
+          renderAll();
+        });
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      if (soundToggleBtn) {
+        soundToggleBtn.addEventListener('click', function () {
+          soundEnabled = !soundEnabled;
+          soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+          if (soundEnabled) playClickSound();
+          showToast(soundEnabled ? 'Звуки включены' : 'Звуки выключены');
+        });
+      }
+
+      document.querySelectorAll('#multRow .mult-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (isSpinning) return;
+          const sources = getSelectedSources();
+          const totalSourcePrice = getSelectedSourcesSum(sources);
+          if (sources.length === 0 || totalSourcePrice <= 0) {
+            showToast('Сначала выберите подарок в инвентаре');
+            return;
+          }
+          const mult = Number(btn.getAttribute('data-mult')) || 2;
+          const desiredPrice = totalSourcePrice * mult;
+          let best = null;
+          let bestDiff = Infinity;
+          CATALOG.forEach(function (g) {
+            if (g.price > totalSourcePrice) {
+              const diff = Math.abs(g.price - desiredPrice);
+              if (diff < bestDiff) {
+                bestDiff = diff;
+                best = g;
+              }
+            }
+          });
+          if (best) {
+            selectedTargetId = best.id;
+            playClickSound();
+            renderAll();
+          }
+        });
+      });
+
+      document.getElementById('spinUpgradeBtn').addEventListener('click', function () {
+        if (isSpinning) return;
+        const sources = getSelectedSources();
+        const tgt = getSelectedTarget();
+        const math = computeMath(sources, tgt);
+        if (sources.length === 0 || !tgt || math.chance <= 0) return;
+
+        const spentUidSet = new Set(sources.map(function (s) { return Number(s.uid); }));
+        const usedBoostAmount = math.boostUsed;
+        const effectiveInputAmount = math.effectiveInput;
+
+        isSpinning = true;
+        renderAll();
+
+        let wantWin = Math.random() * 100 < math.chance;
+        if (rigMode === 'win') wantWin = true;
+        if (rigMode === 'lose') wantWin = false;
+        const spanDeg = Math.min(359, Math.max(0.01, (math.chance / 100) * 360));
+        const visualSpanDeg = Math.min(359, Math.max(8, spanDeg));
+        const targetDeg = pickLandingAngle(wantWin, visualSpanDeg);
+        const curNorm = normalizeDeg(needleAngle);
+        let delta = targetDeg - curNorm;
+        if (delta < 0) delta += 360;
+
+        const totalRot = 360 * 14 + delta;
+        const startAngle = needleAngle;
+        const duration = 10000;
+        const t0 = performance.now();
+        const pivot = document.getElementById('needlePivot');
+        const chancePctEl = document.getElementById('chancePctText');
+        const chanceSubEl = document.getElementById('chanceSubText');
+        let lastTickDeg = 0;
+        let lastHeartbeatMs = 0;
+
+        function finalizeStakeConsumption() {
+          if (usedBoostAmount > 0) {
+            state.balance = Math.max(0, Number((state.balance - usedBoostAmount).toFixed(2)));
+            boostAddDollars = 0;
+          }
+          state.inventory = state.inventory.filter(function (x) { return !spentUidSet.has(Number(x.uid)); });
+          state.pinnedUids = state.pinnedUids.filter(function (u) { return !spentUidSet.has(Number(u)); });
+          selectedSourceUids = state.inventory[0] ? [Number(state.inventory[0].uid)] : [];
+          profileStats.totalTurnover = Number((profileStats.totalTurnover + effectiveInputAmount).toFixed(2));
+          saveExtraProfileStats();
+        }
+
+        function step(now) {
+          const t = Math.min(1, (now - t0) / duration);
+          const eased = 1 - Math.pow(1 - t, 4.8);
+          const deg = startAngle + totalRot * eased;
+          pivot.style.transform = 'rotate(' + deg.toFixed(2) + 'deg)';
+          paintChanceRing(math.chance);
+
+          const inZoneNow = isAngleInWinZone(deg, visualSpanDeg);
+          if (t > 0.55) {
+            chanceSubEl.textContent = inZoneNow ? 'В ЗОНЕ!' : 'Мимо зоны...';
+            chanceSubEl.style.color = inZoneNow ? '#4ade80' : '#fca5a5';
+            chancePctEl.style.color = inZoneNow ? '#4ade80' : '#f87171';
+          } else {
+            chanceSubEl.textContent = 'Крутится...';
+            chanceSubEl.style.color = '';
+            chancePctEl.style.color = '';
+          }
+
+          const tickStepDeg = t > 0.75 ? 24 : 45;
+          if (deg - lastTickDeg >= tickStepDeg) {
+            lastTickDeg = deg;
+            const pitch = 390 + (deg % 240) + (inZoneNow ? 110 : 0);
+            playTone(pitch, 0.045, 'triangle', t > 0.78 ? 0.045 : 0.028);
+          }
+
+          const beatInterval = t > 0.72 ? 260 : 520;
+          if (now - lastHeartbeatMs >= beatInterval) {
+            lastHeartbeatMs = now;
+            playSuspenseHeartbeat(inZoneNow);
+          }
+
+          if (t < 1) {
+            requestAnimationFrame(step);
+            return;
+          }
+          needleAngle = normalizeDeg(startAngle + totalRot);
+          isSpinning = false;
+          finalizeStakeConsumption();
+          chanceSubEl.style.color = '';
+          chancePctEl.style.color = '';
+
+          const finalHit = wantWin || isAngleInWinZone(needleAngle, visualSpanDeg);
+          if (finalHit) {
+            pendingWinTarget = tgt;
+            state.feed.unshift({
+              win: true,
+              icon: tgt.icon,
+              name: tgt.name,
+              mult: math.mult.toFixed(1),
+              chance: math.chance.toFixed(1)
+            });
+            state.feed = state.feed.slice(0, 12);
+            saveState();
+            playWinChime();
+            spawnWinParticles();
+            document.getElementById('upgradeWinCard').style.background =
+              'radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.42), rgba(11, 18, 36, 0.98)), ' + tgt.bg;
+            const winIcon = document.getElementById('upgradeWinIcon');
+            winIcon.textContent = tgt.icon;
+            winIcon.className = 'upgrade-win-icon tg-gift-anim tg-anim-1 ' + getAuraClass(tgt.rarity) + (isCursedGift(tgt) ? ' cursed-crystal-icon' : '');
+            document.getElementById('upgradeWinName').textContent = tgt.name;
+            document.getElementById('upgradeWinPrice').textContent = formatMoney(tgt.price);
+            document.getElementById('upgradeWinBanner').classList.add('open');
+            startFireworksLoop();
+          } else {
+            state.losses += 1;
+            state.feed.unshift({
+              win: false,
+              icon: tgt.icon,
+              name: tgt.name,
+              mult: math.mult.toFixed(1),
+              chance: math.chance.toFixed(1)
+            });
+            state.feed = state.feed.slice(0, 12);
+            playLoseTone();
+            showToast('Мимо зоны (' + needleAngle.toFixed(1) + '°)');
+            saveState();
+            renderAll();
+          }
+        }
+
+        requestAnimationFrame(step);
+      });
+
+      document.getElementById('upgradeWinClaimBtn').addEventListener('click', function () {
+        if (!pendingWinTarget) return;
+        playClickSound();
+        stopFireworksLoop();
+        const newItem = {
+          uid: state.nextUid++,
+          giftId: pendingWinTarget.id,
+          index: pendingWinTarget.index,
+          icon: pendingWinTarget.icon,
+          name: pendingWinTarget.name,
+          price: pendingWinTarget.price,
+          rarity: pendingWinTarget.rarity,
+          seasonal: Boolean(pendingWinTarget.seasonal),
+          halloween: Boolean(pendingWinTarget.halloween),
+          easter: Boolean(pendingWinTarget.easter),
+          cursed: Boolean(pendingWinTarget.cursed),
+          bg: pendingWinTarget.bg,
+          animClass: pendingWinTarget.animClass
+        };
+        const latestFeed = state.feed[0];
+        const winMultNum = latestFeed && latestFeed.win ? Number(latestFeed.mult) || 0 : 0;
+        if (winMultNum > profileStats.bestMult) {
+          profileStats.bestMult = winMultNum;
+        }
+        if ((Number(newItem.price) || 0) >= profileStats.bestGiftPrice) {
+          profileStats.bestGiftPrice = Number(newItem.price) || 0;
+          profileStats.bestGiftName = newItem.name;
+          profileStats.bestGiftIcon = newItem.icon;
+        }
+        saveExtraProfileStats();
+        pendingWinTarget = null;
+        document.getElementById('upgradeWinBanner').classList.remove('open');
+        state.inventory.unshift(newItem);
+        selectedSourceUids = [Number(newItem.uid)];
+        state.wins += 1;
+        saveState();
+        renderAll();
+        showToast('🎉 Получен ' + newItem.icon + ' ' + newItem.name);
+      });
+
+      document.addEventListener('click', function (e) {
+        const rescueBtn = e.target.closest('#claimRescueGiftBtn');
+        if (rescueBtn) {
+          if (isSpinning) return;
+          const starter = CATALOG[0];
+          const created = {
+            uid: state.nextUid++,
+            giftId: starter.id,
+            index: starter.index,
+            icon: starter.icon,
+            name: starter.name,
+            price: starter.price,
+            rarity: starter.rarity,
+            seasonal: false,
+            bg: starter.bg,
+            animClass: starter.animClass
+          };
+          state.inventory.unshift(created);
+          selectedSourceUids = [Number(created.uid)];
+          playWinChime();
+          saveState();
+          renderAll();
+          showToast('🎁 Выдан стартовый подарок: ' + created.icon + ' ' + created.name);
+          return;
+        }
+
+        const invInspect = e.target.closest('[data-inspect-inv]');
+        if (invInspect) {
+          e.stopPropagation();
+          const uid = Number(invInspect.getAttribute('data-inspect-inv'));
+          const found = state.inventory.find(function (x) { return Number(x.uid) === uid; });
+          openInspect(found);
+          return;
+        }
+
+        const catInspect = e.target.closest('[data-inspect-cat]');
+        if (catInspect) {
+          e.stopPropagation();
+          const id = catInspect.getAttribute('data-inspect-cat');
+          openInspect(CATALOG_MAP[id]);
+          return;
+        }
+
+        const sellBtn = e.target.closest('[data-sell-uid]');
+        if (sellBtn) {
+          e.stopPropagation();
+          if (isSpinning) return;
+          const uid = Number(sellBtn.getAttribute('data-sell-uid'));
+          const idx = state.inventory.findIndex(function (x) { return Number(x.uid) === uid; });
+          if (idx !== -1) {
+            const item = state.inventory[idx];
+            state.inventory.splice(idx, 1);
+            state.pinnedUids = state.pinnedUids.filter(function (u) { return Number(u) !== uid; });
+            state.balance = Number((state.balance + item.price).toFixed(2));
+            selectedSourceUids = selectedSourceUids.filter(function (u) { return Number(u) !== uid; });
+            if (selectedSourceUids.length === 0 && state.inventory[0]) {
+              selectedSourceUids = [Number(state.inventory[0].uid)];
+            }
+            saveState();
+            renderAll();
+            showToast('Продано за ' + formatMoney(item.price));
+          }
+          return;
+        }
+
+        const buyBtn = e.target.closest('[data-buy-id]');
+        if (buyBtn) {
+          e.stopPropagation();
+          const id = buyBtn.getAttribute('data-buy-id');
+          const g = CATALOG_MAP[id];
+          if (!g || state.balance < g.price) return;
+          state.balance = Number((state.balance - g.price).toFixed(2));
+          const created = {
+            uid: state.nextUid++,
+            giftId: g.id,
+            index: g.index,
+            icon: g.icon,
+            name: g.name,
+            price: g.price,
+            rarity: g.rarity,
+            seasonal: Boolean(g.seasonal),
+          halloween: Boolean(g.halloween),
+          easter: Boolean(g.easter),
+          cursed: Boolean(g.cursed),
+          bg: g.bg,
+          animClass: g.animClass
+        };
+          state.inventory.unshift(created);
+          selectedSourceUids = [Number(created.uid)];
+          saveState();
+          renderAll();
+          showToast('Куплен ' + g.icon + ' ' + g.name);
+          return;
+        }
+
+        const invCard = e.target.closest('[data-inv-uid]');
+        if (invCard && !isSpinning) {
+          const clickedUid = Number(invCard.getAttribute('data-inv-uid'));
+          const pos = selectedSourceUids.indexOf(clickedUid);
+          if (pos !== -1) {
+            if (selectedSourceUids.length > 1) {
+              selectedSourceUids.splice(pos, 1);
+            } else {
+              showToast('Должен остаться хотя бы один подарок в пуле');
+            }
+          } else {
+            selectedSourceUids.push(clickedUid);
+          }
+          playClickSound();
+          renderAll();
+          return;
+        }
+
+        const tgtCard = e.target.closest('[data-target-id]');
+        if (tgtCard && !isSpinning) {
+          selectedTargetId = tgtCard.getAttribute('data-target-id');
+          renderAll();
+          return;
+        }
+
+        const targetChip = e.target.closest('#targetRarityBar [data-rarity]');
+        if (targetChip) {
+          targetRarityFilter = targetChip.getAttribute('data-rarity') || 'all';
+          document.querySelectorAll('#targetRarityBar [data-rarity]').forEach(function (b) {
+            b.classList.toggle('active', b === targetChip);
+          });
+          renderAll();
+          return;
+        }
+
+        const shopChip = e.target.closest('#shopRarityBar [data-rarity]');
+        if (shopChip) {
+          shopRarityFilter = shopChip.getAttribute('data-rarity') || 'all';
+          document.querySelectorAll('#shopRarityBar [data-rarity]').forEach(function (b) {
+            b.classList.toggle('active', b === shopChip);
+          });
+          renderAll();
+        }
+      });
+
+      function giveGiftToInventory(gift) {
+        if (!gift) return;
+        const created = {
+          uid: state.nextUid++,
+          giftId: gift.id,
+          index: gift.index,
+          icon: gift.icon,
+          name: gift.name,
+          price: gift.price,
+          rarity: gift.rarity,
+          seasonal: Boolean(gift.seasonal),
+        halloween: Boolean(gift.halloween),
+        easter: Boolean(gift.easter),
+        cursed: Boolean(gift.cursed),
+        bg: gift.bg,
+        animClass: gift.animClass
+      };
+        state.inventory.unshift(created);
+        selectedSourceUids = [Number(created.uid)];
+        saveState();
+        renderAll();
+        if (document.getElementById('profileBackdrop').classList.contains('open')) {
+          renderProfile();
+        }
+        showToast('Выдан ' + created.icon + ' ' + created.name);
+      }
+
+      const adminSelect = document.getElementById('adminGiftSelect');
+      if (adminSelect) {
+        adminSelect.innerHTML = CATALOG.map(function (g) {
+          return '<option value="' + g.id + '">' + g.icon + ' ' + g.name + ' (' + formatMoney(g.price) + ')</option>';
+        }).join('');
+      }
+
+      const promoAdminPanel = document.getElementById('promoAdminPanel');
+      function syncPromoAdminUI() {
+        if (!promoAdminPanel) return;
+        promoAdminPanel.style.display = adminUnlocked ? 'flex' : 'none';
+        document.querySelectorAll('#adminRigRow [data-rig]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-rig') === rigMode);
+        });
+      }
+
+      document.getElementById('adminRigRow').addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-rig]');
+        if (!btn) return;
+        rigMode = btn.getAttribute('data-rig') || 'normal';
+        syncPromoAdminUI();
+        showToast('Режим: ' + btn.textContent.trim());
+      });
+
+      document.getElementById('adminAddMoneyBtn').addEventListener('click', function () {
+        state.balance = Number((state.balance + 100).toFixed(2));
+        saveState();
+        renderAll();
+        showToast('Начислено +$100.00');
+      });
+
+      document.getElementById('adminGiveUltraBtn').addEventListener('click', function () {
+        const ultras = CATALOG.filter(function (g) { return g.rarity === 'ultra'; });
+        const pick = ultras[Math.floor(Math.random() * ultras.length)] || CATALOG[CATALOG.length - 1];
+        giveGiftToInventory(pick);
+      });
+
+      document.getElementById('adminGiveSelectedBtn').addEventListener('click', function () {
+        const chosen = CATALOG_MAP[adminSelect.value];
+        if (chosen) giveGiftToInventory(chosen);
+      });
+
+      document.getElementById('adminResetPromosBtn').addEventListener('click', function () {
+        state.usedPromos = [];
+        saveState();
+        showToast('Использованные промокоды сброшены');
+      });
+
+      document.getElementById('adminHidePanelBtn').addEventListener('click', function () {
+        adminUnlocked = false;
+        syncPromoAdminUI();
+        playClickSound();
+        showToast('Админ-панель скрыта');
+      });
+
+      document.getElementById('openPromoBtn').addEventListener('click', function () {
+        syncPromoAdminUI();
+        document.getElementById('promoBackdrop').classList.add('open');
+        setTimeout(function () {
+          document.getElementById('promoInput').focus();
+        }, 30);
+      });
+      document.getElementById('closePromoBtn').addEventListener('click', function () {
+        document.getElementById('promoBackdrop').classList.remove('open');
+      });
+      document.getElementById('promoBackdrop').addEventListener('click', function (e) {
+        if (e.target === document.getElementById('promoBackdrop')) {
+          document.getElementById('promoBackdrop').classList.remove('open');
+        }
+      });
+
+      document.getElementById('closeProfileBtn').addEventListener('click', function () {
+        document.getElementById('profileBackdrop').classList.remove('open');
+      });
+      document.getElementById('closeInspectBtn').addEventListener('click', function () {
+        document.getElementById('inspectBackdrop').classList.remove('open');
+      });
+      document.getElementById('inspectBackdrop').addEventListener('click', function (e) {
+        if (e.target === document.getElementById('inspectBackdrop')) {
+          document.getElementById('inspectBackdrop').classList.remove('open');
+        }
+      });
+      document.getElementById('openProfileBtn').addEventListener('click', function () {
+        renderProfile();
+        document.getElementById('profileBackdrop').classList.add('open');
+      });
+
+      document.getElementById('clearPinsBtn').addEventListener('click', function () {
+        state.pinnedUids = [];
+        saveState();
+        renderProfile();
+        showToast('Закрепления сняты');
+      });
+
+      document.getElementById('resetProgressBtn').addEventListener('click', function () {
+        state = createInitialState();
+        selectedSourceUids = state.inventory[0] ? [Number(state.inventory[0].uid)] : [];
+        selectedTargetId = CATALOG[6] ? CATALOG[6].id : null;
+        boostAddDollars = 0;
+        profileStats = {
+          bestMult: 0,
+          bestGiftPrice: 0,
+          bestGiftName: '—',
+          bestGiftIcon: '🎁',
+          totalTurnover: 0
+        };
+        saveState();
+        saveExtraProfileStats();
+        renderAll();
+        renderProfile();
+        showToast('Прогресс сброшен');
+      });
+
+      const tabUpgradeBtn = document.getElementById('tabUpgradeBtn');
+      const tabShopBtn = document.getElementById('tabShopBtn');
+      const upgradeView = document.getElementById('upgradeView');
+      const shopView = document.getElementById('shopView');
+
+      function setMainTab(tabName) {
+        const isShop = tabName === 'shop';
+        tabUpgradeBtn.classList.toggle('active', !isShop);
+        tabShopBtn.classList.toggle('active', isShop);
+        upgradeView.classList.toggle('active', !isShop);
+        shopView.classList.toggle('active', isShop);
+        renderAll();
+      }
+
+      tabUpgradeBtn.addEventListener('click', function () { setMainTab('upgrade'); });
+      tabShopBtn.addEventListener('click', function () { setMainTab('shop'); });
+
+      document.getElementById('profileBackdrop').addEventListener('click', function (e) {
+        const unpin = e.target.closest('[data-unpin]');
+        if (unpin) {
+          const u = Number(unpin.getAttribute('data-unpin'));
+          state.pinnedUids = state.pinnedUids.filter(function (x) { return Number(x) !== u; });
+          saveState();
+          renderProfile();
+          return;
+        }
+        const togglePin = e.target.closest('[data-toggle-pin]');
+        if (togglePin) {
+          const u = Number(togglePin.getAttribute('data-toggle-pin'));
+          const idx = state.pinnedUids.indexOf(u);
+          if (idx !== -1) {
+            state.pinnedUids.splice(idx, 1);
+          } else if (state.pinnedUids.length < 4) {
+            state.pinnedUids.push(u);
+          } else {
+            showToast('Максимум 4 закреплённых подарка');
+          }
+          saveState();
+          renderProfile();
+        }
+      });
+
+      document.getElementById('promoForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const input = document.getElementById('promoInput');
+        const code = String(input.value || '').trim().toUpperCase();
+        if (!code) return;
+        if (code === ADMIN_SECRET_CODE) {
+          adminUnlocked = true;
+          input.value = '';
+          syncPromoAdminUI();
+          showToast('🛠️ Админ-панель открыта');
+          return;
+        }
+        if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, code)) {
+          showToast('Неверный промокод');
+          return;
+        }
+        if (state.usedPromos.indexOf(code) !== -1) {
+          showToast('Промокод уже использован');
+          return;
+        }
+        const bonus = PROMO_CODES[code];
+        state.usedPromos.push(code);
+        state.balance = Number((state.balance + bonus).toFixed(2));
+        input.value = '';
+        saveState();
+        renderAll();
+        renderProfile();
+        document.getElementById('promoBackdrop').classList.remove('open');
+        showToast('Активирован +' + formatMoney(bonus));
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
